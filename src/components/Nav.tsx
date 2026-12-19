@@ -67,9 +67,14 @@ export function Nav() {
       // pill nav: the last primary section at or before the camera's position
       const links = pill.current?.querySelectorAll('a')
       if (links) {
-        // the last primary section whose top has passed the upper part of the viewport
-        let current = -1
-        pillLinks.forEach((l, i) => { const el = document.getElementById(l.section); if (el && el.getBoundingClientRect().top < innerHeight * 0.45) current = i })
+        // the section whose top most recently passed the upper part of the viewport
+        // (page order differs from menu order, so compare positions, not list index)
+        let current = -1, best = -Infinity
+        pillLinks.forEach((l, i) => {
+          const el = document.getElementById(l.section)
+          const top = el ? el.getBoundingClientRect().top : Infinity
+          if (top < innerHeight * 0.45 && top > best) { best = top; current = i }
+        })
         links.forEach((a, i) => a.setAttribute('data-active', String(i === current)))
       }
       raf = requestAnimationFrame(loop)

@@ -58,8 +58,10 @@ export function createHolo(o: HoloOpts = {}) {
         float depth = -mv.z;
         float coc = abs(depth - uFocus) * 0.055;
         float tw = 0.72 + 0.28 * sin(uTime * 2.1 + aSeed.x * 57.0);
+        // about one particle in five burns white: brand teal with clean white light through it
         float spark = step(0.94, aSeed.y);
-        vC = mix(uColor, vec3(0.92, 0.99, 1.0), spark * 0.7 + uGlow * 0.15) * (0.85 + uGlow * 1.1 + spark * 0.6);
+        float white = step(0.78, fract(aSeed.x * 7.13));
+        vC = mix(uColor, vec3(0.93, 0.97, 0.99), max(white * 0.85, spark * 0.7) + uGlow * 0.15) * (0.85 + uGlow * 1.1 + spark * 0.6);
         vA = uFade * uOpacity * lhFog(depth) * tw / (1.0 + coc * coc * 1.4);
         float s = uSize * (0.75 + aSeed.y * 0.5 + spark * 0.6) * (1.0 + coc) * (1.0 + uGlow * 0.25);
         gl_PointSize = clamp(s * uPixel * 38.0 / depth, 0.0, 42.0);
@@ -86,7 +88,7 @@ export function createHolo(o: HoloOpts = {}) {
     fragmentShader: /* glsl */ `
       uniform vec3 uColor; uniform float uFade; uniform float uOpacity; uniform float uGlow; uniform float uLines; varying float vDepth;
       ${fogFade}
-      void main(){ gl_FragColor = vec4(uColor * uLines * (0.6 + uGlow * 0.9) * uFade * uOpacity * lhFog(vDepth), 1.0); }`,
+      void main(){ gl_FragColor = vec4(mix(uColor, vec3(0.93, 0.97, 0.99), 0.3) * uLines * (0.6 + uGlow * 0.9) * uFade * uOpacity * lhFog(vDepth), 1.0); }`,
   })
 
   points.userData.lines = lines

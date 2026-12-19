@@ -139,7 +139,7 @@ export function InjuryWorld({ reduced }: { reduced: boolean }) {
   const core = useRef<THREE.Group>(null)
 
   const docMat = useMemo(() => createHolo({ color: '#EEF4F8', size: 0.75, lines: 0.42 }), [])
-  const gateMat = useMemo(() => createHolo({ color: '#8AF3FF', size: 0.8, lines: 0.5 }), [])
+  const gateMat = useMemo(() => createHolo({ color: '#EEF4F8', size: 0.8, lines: 0.5 }), [])
   const orbitMat = useMemo(() => createHolo({ color: '#5FE3DB', size: 0.7, lines: 0.3 }), [])
   const coreMat = useMemo(() => createHolo({ color: '#EAF8FA', size: 0.9, lines: 0.55 }), [])
   const flowMat = useMemo(createFlowMat, [])
@@ -176,7 +176,7 @@ export function InjuryWorld({ reduced }: { reduced: boolean }) {
     const parts = Array.from({ length: FLOW_N }, (_, i) => {
       const orbit = i >= PER_STREAM * 3
       const lead = rnd() > 0.93
-      const c = lead ? WHITE : rnd() > 0.5 ? TEAL : DEEP
+      const r = rnd(), c = lead || r > 0.62 ? WHITE : r > 0.25 ? TEAL : DEEP
       col.set([c.r, c.g, c.b], i * 3)
       size[i] = lead ? 2.4 : 0.9 + rnd() * 0.8
       return {

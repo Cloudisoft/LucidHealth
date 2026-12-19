@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Hero } from '../sections/Hero'
 import { Film } from '../sections/Film'
 import { Visit, Challenge, Clarity } from '../sections/Story'
@@ -42,11 +41,6 @@ export function Home({ section = 'home' }: { section?: string }) {
     }, 60)
     return () => clearTimeout(id)
   }, [section, location.key, location.hash, location.state])
-
-  useEffect(() => {
-    const t = setTimeout(() => ScrollTrigger.refresh(), 300)
-    return () => clearTimeout(t)
-  }, [])
 
   return (
     <main id="main">
