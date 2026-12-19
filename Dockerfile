@@ -4,6 +4,10 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+# public address for the sitemap and canonical links (Railway passes service variables as build args)
+ARG SITE_URL
+ARG VITE_SITE_URL
+ENV SITE_URL=$SITE_URL VITE_SITE_URL=$VITE_SITE_URL
 RUN npm run build
 
 FROM node:22-alpine
