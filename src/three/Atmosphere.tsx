@@ -26,10 +26,10 @@ export function Sky() {
       new THREE.ShaderMaterial({
         side: THREE.BackSide,
         depthWrite: false,
-        uniforms: { uTime: { value: 0 }, uMood: { value: new THREE.Vector2() } },
+        uniforms: { uTime: { value: 0 }, uMood: { value: new THREE.Vector2() }, uLin: { value: 0 } },
         vertexShader: /* glsl */ `varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
         fragmentShader: /* glsl */ `
-          uniform float uTime; uniform vec2 uMood; varying vec3 vP;
+          uniform float uTime; uniform vec2 uMood; uniform float uLin; varying vec3 vP;
           ${noise}
           void main(){
             vec3 p = normalize(vP);
@@ -43,12 +43,15 @@ export function Sky() {
             vec3 col = base + neb * smoothstep(0.1, 0.7, h);
             col = mix(col, cold + neb * 0.2, uMood.x * 0.7);
             col += vec3(0.07,0.64,0.63) * pow(1.0 - abs(p.y), 6.0) * (0.05 + uMood.y * 0.08);
+            // the post-processing chain encodes to sRGB once more; convert so brand midnight stays midnight
+            col = mix(col, pow(col, vec3(2.0)) * 1.25, uLin);
             gl_FragColor = vec4(col, 1.0);
           }`,
       }),
     [],
   )
   useFrame((state) => {
+    mat.uniforms.uLin.value = frame.postfx ? 1 : 0
     mat.uniforms.uTime.value = state.clock.elapsedTime
     moodAt(frame.worldSmooth, mat.uniforms.uMood.value)
     mesh.current?.position.copy(state.camera.position)

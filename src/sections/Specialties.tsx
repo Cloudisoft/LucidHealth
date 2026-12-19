@@ -3,6 +3,8 @@ import { Section } from './Section'
 import { SplitHeading, Reveal } from '../components/Reveal'
 import { supportedSpecialties, specialtiesCopy } from '../content/specialties'
 import { ui, useUI } from '../lib/store'
+import { Photo } from '../components/Photo'
+import { photos } from '../content/photos'
 
 export function Specialties() {
   const active = useUI((s) => s.activeSpecialty)
@@ -10,10 +12,13 @@ export function Specialties() {
   return (
     <Section id="specialties" world={6} labelledBy="spec-title">
       <div className="scrim">
-        <Reveal><p data-r className="eyebrow mb-5">{specialtiesCopy.eyebrow}</p></Reveal>
+        <Reveal><p data-r className="eyebrow chapter mb-5">{specialtiesCopy.eyebrow}</p></Reveal>
         <SplitHeading id="spec-title" text={specialtiesCopy.title} />
         <Reveal><p data-r className="lede mt-5">{specialtiesCopy.body}</p></Reveal>
       </div>
+      <Reveal className="mt-8">
+        <div data-r><Photo photo={photos.physicalTherapy} tags={['Physical therapy']} className="aspect-[2/1]" /></div>
+      </Reveal>
       <Reveal as="ul" className="mt-8 space-y-2">
         {supportedSpecialties.map((s, i) => (
           <li data-r key={s.slug}>
@@ -26,7 +31,7 @@ export function Specialties() {
             >
               <span>
                 <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-teal-light">{s.tone}</span>
-                <span className="font-display text-lg font-semibold text-white">{s.name}</span>
+                <span className="font-display text-lg font-normal tracking-[-0.01em] text-white">{s.name}</span>
               </span>
               <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-mist/60 transition group-hover:text-white">
                 View page

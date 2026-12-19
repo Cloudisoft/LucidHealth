@@ -2,7 +2,9 @@ import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useWorld } from '../World'
-import { createGlass, createGlow } from '../materials/glass'
+import { createGlow } from '../materials/glass'
+import { createHolo, type HoloMaterial } from '../materials/holo'
+import { Holo } from '../Holo'
 import { fogFade } from '../materials/glsl'
 import { LightBeam } from '../Atmosphere'
 
@@ -31,21 +33,21 @@ function useFloorMat() {
   )
 }
 
-function Figure({ position, seated = false, mat, rotY = 0 }: { position: [number, number, number]; seated?: boolean; mat: THREE.Material; rotY?: number }) {
+function Figure({ position, seated = false, mat, rotY = 0 }: { position: [number, number, number]; seated?: boolean; mat: HoloMaterial; rotY?: number }) {
   return (
     <group position={position} rotation={[0, rotY, 0]}>
       {seated ? (
         <>
-          <mesh material={mat} position={[0, 0.55, 0]}><boxGeometry args={[1.1, 0.12, 1.0]} /></mesh>
-          <mesh material={mat} position={[0, 1.35, -0.1]}><capsuleGeometry args={[0.42, 0.75, 12, 32]} /></mesh>
-          <mesh material={mat} position={[0, 2.35, -0.05]}><sphereGeometry args={[0.32, 32, 24]} /></mesh>
-          <mesh material={mat} position={[0, 0.85, 0.45]} rotation={[Math.PI / 2, 0, 0]}><capsuleGeometry args={[0.2, 0.5, 8, 16]} /></mesh>
+          <Holo mat={mat} position={[0, 0.55, 0]} geo={() => new THREE.BoxGeometry(1.1, 0.12, 1.0)} count={320} seed={11} />
+          <Holo mat={mat} position={[0, 1.35, -0.1]} geo={() => new THREE.CapsuleGeometry(0.42, 0.75, 12, 32)} count={1100} edges={0} seed={12} />
+          <Holo mat={mat} position={[0, 2.35, -0.05]} geo={() => new THREE.SphereGeometry(0.32, 32, 24)} count={480} edges={0} seed={13} />
+          <Holo mat={mat} position={[0, 0.85, 0.45]} rotation={[Math.PI / 2, 0, 0]} geo={() => new THREE.CapsuleGeometry(0.2, 0.5, 8, 16)} count={320} edges={0} seed={14} />
         </>
       ) : (
         <>
-          <mesh material={mat} position={[0, 1.15, 0]}><capsuleGeometry args={[0.25, 1.4, 12, 24]} /></mesh>
-          <mesh material={mat} position={[0, 2.25, 0]}><capsuleGeometry args={[0.48, 0.9, 12, 32]} /></mesh>
-          <mesh material={mat} position={[0, 3.3, 0]}><sphereGeometry args={[0.34, 32, 24]} /></mesh>
+          <Holo mat={mat} position={[0, 1.15, 0]} geo={() => new THREE.CapsuleGeometry(0.25, 1.4, 12, 24)} count={700} edges={0} seed={21} />
+          <Holo mat={mat} position={[0, 2.25, 0]} geo={() => new THREE.CapsuleGeometry(0.48, 0.9, 12, 32)} count={1200} edges={0} seed={22} />
+          <Holo mat={mat} position={[0, 3.3, 0]} geo={() => new THREE.SphereGeometry(0.34, 32, 24)} count={480} edges={0} seed={23} />
         </>
       )}
     </group>
@@ -55,8 +57,8 @@ function Figure({ position, seated = false, mat, rotY = 0 }: { position: [number
 export function VisitWorld() {
   const { presence, local } = useWorld()
   const floor = useFloorMat()
-  const glass = useMemo(() => createGlass({ color: '#8AF3FF', rim: 1.1, body: 0.05, power: 2.2 }), [])
-  const arch = useMemo(() => createGlass({ color: '#3FD6CF', rim: 1.4, body: 0.02, power: 1.6, additive: true }), [])
+  const glass = useMemo(() => createHolo({ color: '#8AF3FF', size: 0.95 }), [])
+  const arch = useMemo(() => createHolo({ color: '#3FD6CF', size: 0.85 }), [])
   const coreMat = useMemo(() => createGlow('#B8FBFF', 2.4), [])
   const signal = useRef<THREE.Group>(null)
   const archRef = useRef<THREE.Group>(null)
@@ -98,7 +100,7 @@ export function VisitWorld() {
     floor.uniforms.uTime.value = t
     floor.uniforms.uFade.value = pr
     floor.uniforms.uPulse.value = THREE.MathUtils.smoothstep(l, -0.6, -0.1)
-    for (const m of [glass, arch]) { m.uniforms.uFade.value = pr; m.uniforms.uTime.value = t }
+    for (const m of [glass, arch]) m.uniforms.uFade.value = pr
     // signal is born as the visitor arrives, then leaves as they scroll on
     const born = THREE.MathUtils.smoothstep(l, -0.55, -0.15)
     const travel = THREE.MathUtils.clamp((l + 0.05) / 0.95, 0, 1)
@@ -125,9 +127,7 @@ export function VisitWorld() {
       {/* exam-room arch: a ribbed portal of light */}
       <group ref={archRef} position={[0, 0, -2.5]}>
         {Array.from({ length: 9 }, (_, i) => (
-          <mesh key={i} material={arch} position={[0, 0, -i * 0.7]}>
-            <torusGeometry args={[5.2 + i * 0.12, 0.018, 8, 96, Math.PI]} />
-          </mesh>
+          <Holo key={i} mat={arch} position={[0, 0, -i * 0.7]} geo={() => new THREE.TorusGeometry(5.2 + i * 0.12, 0.02, 4, 96, Math.PI)} count={260} edges={0} seed={30 + i} />
         ))}
       </group>
       <LightBeam position={[0, 7, 0]} height={14} radius={4.2} intensity={0.2} fade={presence} />

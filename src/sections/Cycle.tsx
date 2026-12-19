@@ -41,7 +41,7 @@ export function Cycle() {
     <Section id="revenue-cycle" world={4} labelledBy="cycle-title">
       <div ref={sec}>
         <div className="scrim">
-          <Reveal><p data-r className="eyebrow mb-5">{cycle.eyebrow}</p></Reveal>
+          <Reveal><p data-r className="eyebrow chapter mb-5">{cycle.eyebrow}</p></Reveal>
           <SplitHeading id="cycle-title" text={cycle.title} />
           <Reveal><p data-r className="lede mt-5">{cycle.body}</p></Reveal>
         </div>

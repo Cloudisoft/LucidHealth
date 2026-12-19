@@ -32,6 +32,8 @@ export const frame = {
   invalidate: null as null | (() => void),
   /** When set, the camera jumps to its target instead of flying (direct page loads) */
   snap: false,
+  /** true while post-processing renders through a linear target (sky colours are converted for it) */
+  postfx: false,
 }
 
 let state: UIState = {

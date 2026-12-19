@@ -3,14 +3,16 @@ import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { ui } from '../../lib/store'
 import { useWorld } from '../World'
-import { createGlass, createGlow, createInstancedGlow } from '../materials/glass'
+import { createGlow, createInstancedGlow } from '../materials/glass'
+import { createHolo, type HoloMaterial } from '../materials/holo'
+import { Holo } from '../Holo'
 import { projectAnchor, hideAnchor, gate } from '../Anchors'
 import { WORLDS } from '../layout'
 
 const R = 4.6
 const N = 4
 
-function Gateway({ mat, glow }: { mat: THREE.Material; glow: THREE.Material }) {
+function Gateway({ mat, glow }: { mat: HoloMaterial; glow: THREE.Material }) {
   const ref = useRef<THREE.Group>(null)
   useFrame((_, dt) => {
     const g = ref.current
@@ -21,15 +23,15 @@ function Gateway({ mat, glow }: { mat: THREE.Material; glow: THREE.Material }) {
   })
   return (
     <group ref={ref}>
-      <mesh material={mat}><torusGeometry args={[1.5, 0.09, 24, 96]} /></mesh>
-      <mesh material={mat}><torusGeometry args={[1.15, 0.07, 24, 96]} /></mesh>
-      <mesh material={mat} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.8, 0.05, 24, 96]} /></mesh>
-      <mesh material={glow} scale={0.18}><sphereGeometry args={[1, 24, 16]} /></mesh>
+      <Holo mat={mat} geo={() => new THREE.TorusGeometry(1.5, 0.09, 16, 96)} count={1100} edges={0} seed={51} />
+      <Holo mat={mat} geo={() => new THREE.TorusGeometry(1.15, 0.07, 16, 96)} count={800} edges={0} seed={52} />
+      <Holo mat={mat} rotation={[Math.PI / 2, 0, 0]} geo={() => new THREE.TorusGeometry(0.8, 0.05, 16, 96)} count={520} edges={0} seed={53} />
+      <mesh material={glow} scale={0.07}><sphereGeometry args={[1, 24, 16]} /></mesh>
     </group>
   )
 }
 
-function Lattice({ mat, glow }: { mat: THREE.Material; glow: THREE.Material }) {
+function Lattice({ mat, glow }: { mat: HoloMaterial; glow: THREE.Material }) {
   const ref = useRef<THREE.Group>(null)
   useFrame((s) => {
     ref.current?.children.forEach((c, i) => {
@@ -39,7 +41,7 @@ function Lattice({ mat, glow }: { mat: THREE.Material; glow: THREE.Material }) {
   return (
     <group ref={ref} rotation={[0.2, 0.5, 0]}>
       {Array.from({ length: 5 }, (_, i) => (
-        <mesh key={i} material={mat} position={[0, -1 + i * 0.5, 0]}><boxGeometry args={[2.1, 0.08, 1.4]} /></mesh>
+        <Holo key={i} mat={mat} position={[0, -1 + i * 0.5, 0]} geo={() => new THREE.BoxGeometry(2.1, 0.08, 1.4)} count={520} seed={60 + i} />
       ))}
       {Array.from({ length: 5 }, (_, i) => (
         <mesh key={`l${i}`} material={glow} position={[0, -0.95 + i * 0.5, 0]}><boxGeometry args={[1.6, 0.012, 0.012]} /></mesh>
@@ -48,7 +50,7 @@ function Lattice({ mat, glow }: { mat: THREE.Material; glow: THREE.Material }) {
   )
 }
 
-function Flow({ mat, glowMat }: { mat: THREE.Material; glowMat: THREE.ShaderMaterial }) {
+function Flow({ mat, glowMat }: { mat: HoloMaterial; glowMat: THREE.ShaderMaterial }) {
   const inst = useRef<THREE.InstancedMesh>(null)
   const COUNT = 26
   const m = useMemo(() => new THREE.Matrix4(), [])
@@ -72,22 +74,22 @@ function Flow({ mat, glowMat }: { mat: THREE.Material; glowMat: THREE.ShaderMate
   return (
     <group>
       <instancedMesh ref={inst} args={[undefined, undefined, COUNT]} material={glowMat} frustumCulled={false}>
-        <cylinderGeometry args={[0.22, 0.22, 0.05, 32]} />
+        <sphereGeometry args={[0.055, 12, 8]} />
       </instancedMesh>
-      <mesh material={mat}><cylinderGeometry args={[0.28, 0.28, 3.2, 32, 1, true]} /></mesh>
+      <Holo mat={mat} geo={() => new THREE.CylinderGeometry(0.28, 0.28, 3.2, 32, 1, true)} count={700} edges={0} seed={70} />
     </group>
   )
 }
 
-function Prism({ mat, glow }: { mat: THREE.Material; glow: THREE.Material }) {
+function Prism({ mat, glow }: { mat: HoloMaterial; glow: THREE.Material }) {
   const ref = useRef<THREE.Group>(null)
   useFrame((_, dt) => { if (ref.current) ref.current.rotation.y += dt * 0.35 })
   return (
     <group ref={ref}>
-      <mesh material={mat} scale={[1, 1.6, 1]}><octahedronGeometry args={[1.05, 0]} /></mesh>
-      <mesh material={glow} scale={[0.3, 0.5, 0.3]}><octahedronGeometry args={[1, 0]} /></mesh>
+      <Holo mat={mat} scale={[1, 1.6, 1]} geo={() => new THREE.OctahedronGeometry(1.05, 0)} count={1100} seed={80} />
+      <mesh material={glow} scale={[0.1, 0.17, 0.1]}><octahedronGeometry args={[1, 0]} /></mesh>
       {Array.from({ length: 3 }, (_, i) => (
-        <mesh key={i} material={mat} rotation={[Math.PI / 2 + i * 0.5, i * 1.1, 0]}><torusGeometry args={[1.6 + i * 0.18, 0.008, 6, 128]} /></mesh>
+        <Holo key={i} mat={mat} rotation={[Math.PI / 2 + i * 0.5, i * 1.1, 0]} geo={() => new THREE.TorusGeometry(1.6 + i * 0.18, 0.012, 4, 128)} count={300} edges={0} seed={81 + i} />
       ))}
     </group>
   )
@@ -98,12 +100,12 @@ export function ServicesWorld({ reduced }: { reduced: boolean }) {
   const { camera, size } = useThree()
   const carousel = useRef<THREE.Group>(null)
   const slots = useRef<(THREE.Group | null)[]>([])
-  const glass = useMemo(() => Array.from({ length: N }, () => createGlass({ color: '#8AF3FF', rim: 1.25, body: 0.05, power: 2.1 })), [])
+  const glass = useMemo(() => Array.from({ length: N }, () => createHolo({ color: '#8AF3FF', size: 1.05, lines: 0.4 })), [])
   const glows = useMemo(() => Array.from({ length: N }, () => createGlow('#3FD6CF', 1.8)), [])
   const flowGlow = useMemo(() => createInstancedGlow(1.6), [])
   const tmp = useMemo(() => new THREE.Vector3(), [])
 
-  useFrame((state, dt) => {
+  useFrame((_state, dt) => {
     const pr = presence()
     if (pr <= 0) { for (let i = 0; i < N; i++) hideAnchor(`service-${i}`); return }
     const active = ui.get().activeService
@@ -118,7 +120,6 @@ export function ServicesWorld({ reduced }: { reduced: boolean }) {
     for (let i = 0; i < N; i++) {
       const on = i === active
       glass[i].uniforms.uFade.value = pr
-      glass[i].uniforms.uTime.value = state.clock.elapsedTime
       glass[i].uniforms.uGlow.value = THREE.MathUtils.damp(glass[i].uniforms.uGlow.value, on ? 0.8 : 0, 5, dt)
       glass[i].uniforms.uOpacity.value = THREE.MathUtils.damp(glass[i].uniforms.uOpacity.value, on ? 1 : 0.35, 5, dt)
       glows[i].uniforms.uFade.value = pr * (on ? 1 : 0.3)
@@ -127,7 +128,7 @@ export function ServicesWorld({ reduced }: { reduced: boolean }) {
         g.scale.setScalar(THREE.MathUtils.damp(g.scale.x, on ? 1.15 : 0.62, 5, dt))
         g.getWorldPosition(tmp)
         tmp.y -= on ? 2.6 : 1.5
-        projectAnchor(`service-${i}`, tmp, camera, size.width, size.height, gate(pr) * (on ? 0 : 0.85))
+        projectAnchor(`service-${i}`, tmp, camera, size.width, size.height, size.width < 768 ? 0 : gate(pr) * (on ? 0 : 0.85))
       }
     }
     flowGlow.uniforms.uFade.value = pr * (active === 2 ? 1 : 0.35)

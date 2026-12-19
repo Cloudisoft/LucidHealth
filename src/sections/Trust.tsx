@@ -8,7 +8,7 @@ export function Trust() {
   return (
     <Section id="trust" world={8} labelledBy="trust-title">
       <div className="scrim">
-        <Reveal><p data-r className="eyebrow mb-5">{trust.eyebrow}</p></Reveal>
+        <Reveal><p data-r className="eyebrow chapter mb-5">{trust.eyebrow}</p></Reveal>
         <SplitHeading id="trust-title" text="Your patients’ information deserves" accent="a responsible process." />
         <Reveal><p data-r className="lede mt-6">{trust.body}</p></Reveal>
       </div>

@@ -20,6 +20,8 @@ export function useGo() {
   }
 }
 
+const pillLinks = navLinks.filter((l) => l.section !== 'home')
+
 export function Nav() {
   const [open, setOpen] = useState(false)
   const [shown, setShown] = useState(false)
@@ -27,6 +29,7 @@ export function Nav() {
   const panel = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const rail = useRef<HTMLOListElement>(null)
+  const pill = useRef<HTMLDivElement>(null)
   const { pathname } = useLocation()
   const onHome = !pathname.startsWith('/specialties/') && pathname !== '/privacy'
 
@@ -57,9 +60,17 @@ export function Nav() {
     let raf = 0
     const loop = () => {
       const items = rail.current?.children
+      const w = Math.round(frame.world)
       if (items) {
-        const w = Math.round(frame.world)
         for (let i = 0; i < items.length; i++) items[i].setAttribute('data-active', String(sections[i].world === w))
+      }
+      // pill nav: the last primary section at or before the camera's position
+      const links = pill.current?.querySelectorAll('a')
+      if (links) {
+        // the last primary section whose top has passed the upper part of the viewport
+        let current = -1
+        pillLinks.forEach((l, i) => { const el = document.getElementById(l.section); if (el && el.getBoundingClientRect().top < innerHeight * 0.45) current = i })
+        links.forEach((a, i) => a.setAttribute('data-active', String(i === current)))
       }
       raf = requestAnimationFrame(loop)
     }
@@ -75,6 +86,16 @@ export function Nav() {
         <Link to="/" onClick={(e) => { if (pathname === '/') { e.preventDefault(); scrollToSection('home') } }} className="pointer-events-auto rounded-xl" aria-label="Lucid Health, home">
           <Logo />
         </Link>
+        {onHome && (
+          <nav ref={pill} aria-label="Primary" className="navpill pointer-events-auto absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-0.5 rounded-full p-1.5 min-[1440px]:flex">
+            {pillLinks.map((l) => (
+              <a key={l.to} href={l.to} onClick={(e) => { e.preventDefault(); click(l.to, l.section) }}
+                className="whitespace-nowrap rounded-full px-3.5 py-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-mist/65 transition hover:text-white">
+                {l.label === 'Accident & Injury Billing' ? 'Accident & Injury' : l.label}
+              </a>
+            ))}
+          </nav>
+        )}
         <div className="pointer-events-auto flex items-center gap-3">
           <button onClick={() => click('/contact', 'contact')} className="btn-primary hidden !min-h-[44px] !px-5 !text-[11px] sm:inline-flex">
             {cta.primary}
@@ -134,7 +155,7 @@ export function Nav() {
                   className="group flex items-baseline gap-5 py-1.5 sm:gap-8"
                 >
                   <span className="w-8 font-mono text-[11px] text-teal-light/80">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="font-display text-[clamp(1.9rem,5.4vw,4.2rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-white/85 transition duration-500 group-hover:translate-x-2 group-hover:text-teal-light">{l.label}</span>
+                  <span className="font-display text-[clamp(1.9rem,5.4vw,4.2rem)] font-light leading-[1.05] tracking-[-0.035em] text-white/85 transition duration-500 group-hover:translate-x-2 group-hover:text-teal-light">{l.label}</span>
                 </a>
               </li>
             ))}

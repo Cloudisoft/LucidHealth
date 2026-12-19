@@ -38,15 +38,31 @@ export const hero = {
   body: 'Lucid Health provides medical billing, coding and revenue cycle management for independent practices, clinics and specialty groups across the United States. We handle the billing so your team can focus on patients.',
 }
 
+export const film = {
+  eyebrow: 'In thirty seconds',
+  title: 'What we do, *from visit to payment.*',
+  body: 'One patient visit, followed through the revenue cycle we manage for your practice.',
+  transcript: [
+    'Every patient visit starts a journey: coverage checks, coding, claims, payments, denials and follow-up.',
+    '01 Access: eligibility and benefits verified; prior authorizations submitted, tracked and followed up.',
+    '02 Coding: accurate CPT, ICD-10 and HCPCS coding to payer requirements.',
+    '03 Claims: coverage, coding and claim details checked before submission, then tracked through payer processing.',
+    '04 Payments and 05 AR & denials: payments posted and reconciled; denials worked back to the root cause, corrected and appealed; open balances followed up.',
+    '06 Reporting: KPI reports on collections, AR and denials, so the same problems don’t repeat.',
+    'Get paid for the care you deliver. Request a billing audit.',
+  ],
+  note: 'Illustrative animation. Statuses and network shapes are not data from any practice.',
+}
+
 export const visit = {
-  eyebrow: '01 — The visit',
-  title: 'Every patient visit creates a journey beyond the exam room.',
+  eyebrow: 'Chapter 01 — The visit',
+  title: 'Every patient visit creates a journey *beyond the exam room.*',
   body: 'Behind each appointment sits an invisible system: coverage checks, coding, claims, payer processing, payments, denials, receivables and reporting. Lucid Health works in that system so your team can stay with the patient.',
 }
 
 export const challenge = {
-  eyebrow: '02 — The challenge',
-  title: 'Where practice revenue gets stuck.',
+  eyebrow: 'Chapter 02 — The challenge',
+  title: 'Where practice revenue *gets stuck.*',
   body: 'Coverage gaps, missed authorizations, denied claims and balances nobody has time to chase can create friction throughout the revenue cycle. Most practices don’t lose revenue because of the care they provide. They lose it in the work around it.',
   rows: [
     {
@@ -79,7 +95,7 @@ export const challenge = {
 }
 
 export const clarity = {
-  eyebrow: '03 — The shift',
+  eyebrow: 'Chapter 03 — The shift',
   title: 'Bring clarity to your revenue cycle.',
   body: 'Lucid Health helps healthcare providers manage billing, coding, claims, receivables and revenue cycle operations through structured, connected processes.',
   points: ['Structured', 'Connected', 'Visible'],
@@ -89,8 +105,8 @@ export interface StageItem { name: string; body: string }
 export interface Stage { n: number; key: string; title: string; summary: string; items: StageItem[] }
 
 export const cycle = {
-  eyebrow: '04 — The revenue cycle we manage',
-  title: 'Six stages. One connected process.',
+  eyebrow: 'Chapter 04 — The revenue cycle we manage',
+  title: 'Six stages. *One connected process.*',
   body: 'Choose any stage to see what happens there. Each one hands clean work to the next.',
   loop: 'What we learn in reporting feeds back into the front end, so the same problems don’t repeat.',
   stages: [
@@ -147,8 +163,8 @@ export interface ServiceGroup { n: string; key: string; title: string; form: str
 const line = (on: boolean, l: ServiceLine) => (on ? [l] : [])
 
 export const services = {
-  eyebrow: '05 — Services',
-  title: 'Everything between the visit and the payment.',
+  eyebrow: 'Chapter 05 — Services',
+  title: 'Everything between the visit *and the payment.*',
   body: 'Choose the full revenue cycle or only the pieces you need. Each service can stand alone or work as part of one connected process.',
   alaCarte: {
     label: 'Full cycle or à la carte',
@@ -199,7 +215,7 @@ export const services = {
 }
 
 export const injury = {
-  eyebrow: '07 — Specialty billing',
+  eyebrow: 'Chapter 07 — Specialty billing',
   title: 'Accident & injury billing, without the guesswork.',
   body: 'Motor vehicle accident and workers’ compensation cases involve different carriers, documentation and timelines. Lucid Health gives these cases their own workflow.',
   workflow: 'A dedicated workflow for auto and workers’ compensation billing, from case setup to payment follow-up.',
@@ -220,8 +236,8 @@ export const injury = {
 }
 
 export const trust = {
-  eyebrow: '08 — Data protection',
-  title: 'Your patients’ information deserves a responsible process.',
+  eyebrow: 'Chapter 08 — Data protection',
+  title: 'Your patients’ information deserves *a responsible process.*',
   body: 'Billing work touches protected health information. How it is accessed, shared and safeguarded should be agreed in writing before any work starts, and we expect every practice to ask.',
   formNote: 'Please don’t include patient information in this form.',
   practices: [
@@ -239,8 +255,8 @@ export const payers = {
 }
 
 export const about = {
-  eyebrow: '09 — About Lucid Health',
-  title: 'A billing partner built for independent practices.',
+  eyebrow: 'Chapter 09 — About Lucid Health',
+  title: 'A billing partner built for *independent practices.*',
   body: [
     'Lucid Health provides medical billing, coding, AR recovery and revenue cycle management for healthcare providers across the United States.',
     'We work with independent physicians, private practices, small and medium-sized clinics and multi-specialty groups, with particular focus on physical therapy, chiropractic and pain management, and a dedicated workflow for motor vehicle accident and workers’ compensation billing.',
@@ -250,7 +266,7 @@ export const about = {
 }
 
 export const audit = {
-  eyebrow: '10 — Your first step',
+  eyebrow: 'Chapter 10 — Your first step',
   title: 'See where your revenue is getting stuck.',
   body: `Before you commit to anything, our team can review how your revenue cycle runs today. You’ll see what’s working, what isn’t, and where money may be held up.${verified.freeAudit ? ' No cost and no obligation.' : ''}`,
   looksAt: [

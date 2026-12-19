@@ -3,7 +3,9 @@ import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { ui } from '../../lib/store'
 import { useWorld } from '../World'
-import { createGlass, createGlow } from '../materials/glass'
+import { createGlow } from '../materials/glass'
+import { createHolo } from '../materials/holo'
+import { Holo } from '../Holo'
 import { fogFade } from '../materials/glsl'
 import { projectAnchor, hideAnchor, gate } from '../Anchors'
 import { WORLDS } from '../layout'
@@ -17,14 +19,14 @@ export function stagePosition(i: number, out: THREE.Vector3) {
   return out.set(Math.cos(a) * RADIUS, 0, Math.sin(a) * RADIUS * 0.82 + 0.6)
 }
 
-function StageForm({ i }: { i: number }) {
+function stageGeo(i: number): THREE.BufferGeometry {
   switch (i) {
-    case 0: return <torusGeometry args={[0.62, 0.16, 20, 64]} />
-    case 1: return <octahedronGeometry args={[0.78, 0]} />
-    case 2: return <boxGeometry args={[1.05, 0.62, 0.78]} />
-    case 3: return <cylinderGeometry args={[0.72, 0.72, 0.3, 48]} />
-    case 4: return <dodecahedronGeometry args={[0.72, 0]} />
-    default: return <icosahedronGeometry args={[0.74, 0]} />
+    case 0: return new THREE.TorusGeometry(0.62, 0.16, 20, 64)
+    case 1: return new THREE.OctahedronGeometry(0.78, 0)
+    case 2: return new THREE.BoxGeometry(1.05, 0.62, 0.78)
+    case 3: return new THREE.CylinderGeometry(0.72, 0.72, 0.3, 48)
+    case 4: return new THREE.DodecahedronGeometry(0.72, 0)
+    default: return new THREE.IcosahedronGeometry(0.74, 0)
   }
 }
 
@@ -48,9 +50,9 @@ export function CycleWorld({ reduced }: { reduced: boolean }) {
   const groups = useRef<(THREE.Group | null)[]>([])
   const hub = useRef<THREE.Group>(null)
 
-  const mats = useMemo(() => Array.from({ length: STAGES }, () => createGlass({ color: '#8AF3FF', rim: 1.3, body: 0.06, power: 2.0 })), [])
+  const mats = useMemo(() => Array.from({ length: STAGES }, () => createHolo({ color: '#8AF3FF', size: 1.05, lines: 0.45 })), [])
   const cores = useMemo(() => Array.from({ length: STAGES }, () => createGlow('#3FD6CF', 1.6)), [])
-  const hubGlass = useMemo(() => createGlass({ color: '#3FD6CF', rim: 1.2, body: 0.02, power: 1.8, additive: true }), [])
+  const hubGlass = useMemo(() => createHolo({ color: '#3FD6CF', size: 0.8 }), [])
   const hubCore = useMemo(() => createGlow('#8AF3FF', 1.8), [])
 
   const arcs = useMemo(() => {
@@ -139,17 +141,17 @@ export function CycleWorld({ reduced }: { reduced: boolean }) {
         return (
           <group key={i} position={p}>
             <group ref={(el) => (groups.current[i] = el)}>
-              <mesh material={mats[i]}><StageForm i={i} /></mesh>
-              <mesh material={cores[i]} scale={0.22}><icosahedronGeometry args={[1, 1]} /></mesh>
+              <Holo mat={mats[i]} geo={() => stageGeo(i)} count={i === 3 ? 1100 : 950} edges={i === 0 || i === 3 ? 0 : 20} seed={i + 1} />
+              <mesh material={cores[i]} scale={0.085}><icosahedronGeometry args={[1, 2]} /></mesh>
             </group>
           </group>
         )
       })}
       {arcs.map((a, i) => <mesh key={i} geometry={a.geo} material={a.mat} />)}
       <group ref={hub} position={[0, 0.2, 0.6]}>
-        <mesh material={hubGlass}><torusGeometry args={[1.25, 0.012, 8, 128]} /></mesh>
-        <mesh material={hubGlass} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[1.0, 0.012, 8, 128]} /></mesh>
-        <mesh material={hubCore} scale={0.32}><icosahedronGeometry args={[1, 2]} /></mesh>
+        <Holo mat={hubGlass} geo={() => new THREE.TorusGeometry(1.25, 0.015, 4, 128)} count={340} edges={0} seed={41} />
+        <Holo mat={hubGlass} rotation={[Math.PI / 2, 0, 0]} geo={() => new THREE.TorusGeometry(1.0, 0.015, 4, 128)} count={280} edges={0} seed={42} />
+        <mesh material={hubCore} scale={0.13}><icosahedronGeometry args={[1, 2]} /></mesh>
       </group>
     </group>
   )

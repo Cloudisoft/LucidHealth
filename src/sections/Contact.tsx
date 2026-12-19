@@ -16,7 +16,7 @@ export function Contact() {
       <div className="relative z-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
         <div className="lg:order-2">
           <div className="scrim">
-            <Reveal><p data-r className="eyebrow mb-5">{audit.eyebrow}</p></Reveal>
+            <Reveal><p data-r className="eyebrow chapter mb-5">{audit.eyebrow}</p></Reveal>
             <SplitHeading id="contact-title" text="See where your revenue" accent="is getting stuck." />
             <Reveal><p data-r className="lede mt-6">{audit.body}</p></Reveal>
           </div>

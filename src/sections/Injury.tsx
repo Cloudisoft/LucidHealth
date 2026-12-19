@@ -10,7 +10,7 @@ export function Injury() {
   return (
     <Section id="accident-injury-billing" world={7} labelledBy="injury-title" tall>
       <div className="scrim">
-        <Reveal><p data-r className="eyebrow mb-5">{injury.eyebrow} · Our signature</p></Reveal>
+        <Reveal><p data-r className="eyebrow chapter mb-5">{injury.eyebrow} · Our signature</p></Reveal>
         <SplitHeading id="injury-title" text="Accident & injury billing," accent="without the guesswork." />
         <Reveal><p data-r className="lede mt-6">{injury.body}</p></Reveal>
       </div>

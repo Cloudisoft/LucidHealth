@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Hero } from '../sections/Hero'
+import { Film } from '../sections/Film'
 import { Visit, Challenge, Clarity } from '../sections/Story'
 import { Cycle } from '../sections/Cycle'
 import { Services } from '../sections/Services'
@@ -50,6 +51,7 @@ export function Home({ section = 'home' }: { section?: string }) {
   return (
     <main id="main">
       <Hero />
+      <Film />
       <Visit />
       <Challenge />
       <Clarity />

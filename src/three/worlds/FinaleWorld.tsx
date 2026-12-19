@@ -2,7 +2,9 @@ import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useWorld } from '../World'
-import { createGlass, createGlow } from '../materials/glass'
+import { createGlow } from '../materials/glass'
+import { createHolo } from '../materials/holo'
+import { Holo } from '../Holo'
 import { fogFade } from '../materials/glsl'
 import { LightBeam } from '../Atmosphere'
 
@@ -11,8 +13,8 @@ const COLS = 22
 export function FinaleWorld({ reduced }: { reduced: boolean }) {
   const { presence } = useWorld()
   const gyro = useRef<THREE.Group>(null)
-  const colMat = useMemo(() => createGlass({ color: '#8AF3FF', rim: 0.8, body: 0.05, power: 1.8 }), [])
-  const ringMat = useMemo(() => createGlass({ color: '#3FD6CF', rim: 1.4, body: 0.02, power: 1.4, additive: true }), [])
+  const colMat = useMemo(() => createHolo({ color: '#8AF3FF', size: 0.8, lines: 0.25 }), [])
+  const ringMat = useMemo(() => createHolo({ color: '#3FD6CF', size: 0.9 }), [])
   const core = useMemo(() => createGlow('#B8FBFF', 2.0), [])
   const floor = useMemo(
     () => new THREE.ShaderMaterial({
@@ -32,7 +34,7 @@ export function FinaleWorld({ reduced }: { reduced: boolean }) {
     const pr = presence()
     if (pr <= 0) return
     const t = state.clock.elapsedTime
-    for (const m of [colMat, ringMat]) { m.uniforms.uFade.value = pr; m.uniforms.uTime.value = t }
+    for (const m of [colMat, ringMat]) m.uniforms.uFade.value = pr
     core.uniforms.uFade.value = pr
     floor.uniforms.uFade.value = pr
     floor.uniforms.uTime.value = t
@@ -51,16 +53,14 @@ export function FinaleWorld({ reduced }: { reduced: boolean }) {
         const a = Math.PI * (1.08 + (i / (COLS - 1)) * 0.84)
         const h = 9 + (i % 3) * 1.5
         return (
-          <mesh key={i} material={colMat} position={[Math.cos(a) * 15, -2.2 + h / 2, Math.sin(a) * 9 - 6]}>
-            <boxGeometry args={[0.22, h, 0.22]} />
-          </mesh>
+          <Holo key={i} mat={colMat} position={[Math.cos(a) * 15, -2.2 + h / 2, Math.sin(a) * 9 - 6]} geo={() => new THREE.BoxGeometry(0.22, h, 0.22)} count={260} seed={140 + i} />
         )
       })}
       <group ref={gyro} position={[0, 1.8, -1]}>
-        <mesh material={ringMat}><torusGeometry args={[2.4, 0.02, 8, 160]} /></mesh>
-        <mesh material={ringMat} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[2.0, 0.02, 8, 160]} /></mesh>
-        <mesh material={ringMat} rotation={[0, Math.PI / 2, 0.6]}><torusGeometry args={[1.6, 0.02, 8, 160]} /></mesh>
-        <mesh material={core} scale={0.35}><icosahedronGeometry args={[1, 3]} /></mesh>
+        <Holo mat={ringMat} geo={() => new THREE.TorusGeometry(2.4, 0.03, 6, 160)} count={700} edges={0} seed={170} />
+        <Holo mat={ringMat} rotation={[Math.PI / 2, 0, 0]} geo={() => new THREE.TorusGeometry(2.0, 0.03, 6, 160)} count={600} edges={0} seed={171} />
+        <Holo mat={ringMat} rotation={[0, Math.PI / 2, 0.6]} geo={() => new THREE.TorusGeometry(1.6, 0.03, 6, 160)} count={480} edges={0} seed={172} />
+        <mesh material={core} scale={0.16}><icosahedronGeometry args={[1, 3]} /></mesh>
       </group>
       <LightBeam position={[0, 10, -1]} height={22} radius={7} intensity={0.2} color="#B8FBFF" fade={presence} />
     </group>

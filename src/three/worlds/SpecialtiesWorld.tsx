@@ -3,7 +3,9 @@ import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { ui } from '../../lib/store'
 import { useWorld } from '../World'
-import { createGlass, createGlow } from '../materials/glass'
+import { createGlow } from '../materials/glass'
+import { createHolo, type HoloMaterial } from '../materials/holo'
+import { Holo } from '../Holo'
 import { fogFade } from '../materials/glsl'
 import { projectAnchor, hideAnchor, gate } from '../Anchors'
 import { supportedSpecialties, type Specialty } from '../../content/specialties'
@@ -44,7 +46,7 @@ function Ribbon({ fade }: { fade: () => number }) {
 }
 
 /** Chiropractic: a column of discs settling into alignment. */
-function Column({ glass, glow }: { glass: THREE.ShaderMaterial; glow: THREE.ShaderMaterial }) {
+function Column({ glass, glow }: { glass: HoloMaterial; glow: THREE.ShaderMaterial }) {
   const ref = useRef<THREE.Group>(null)
   useFrame((s) => {
     const t = s.clock.elapsedTime
@@ -59,7 +61,7 @@ function Column({ glass, glow }: { glass: THREE.ShaderMaterial; glow: THREE.Shad
   return (
     <group ref={ref}>
       {Array.from({ length: 9 }, (_, i) => (
-        <mesh key={i} material={glass} position={[0, -1.7 + i * 0.42, 0]}><cylinderGeometry args={[0.55 - Math.abs(i - 4) * 0.03, 0.55 - Math.abs(i - 4) * 0.03, 0.22, 40]} /></mesh>
+        <Holo key={i} mat={glass} position={[0, -1.7 + i * 0.42, 0]} geo={() => new THREE.CylinderGeometry(0.55 - Math.abs(i - 4) * 0.03, 0.55 - Math.abs(i - 4) * 0.03, 0.22, 40)} count={360} edges={30} seed={150 + i} />
       ))}
       <mesh material={glow} scale={[0.03, 1.9, 0.03]}><cylinderGeometry args={[1, 1, 2, 8]} /></mesh>
     </group>
@@ -103,7 +105,7 @@ function Constellation({ fade }: { fade: () => number }) {
   return <points ref={ref} geometry={geo} material={mat} />
 }
 
-function Form({ s, glass, glow, fade }: { s: Specialty | null; glass: THREE.ShaderMaterial; glow: THREE.ShaderMaterial; fade: () => number }) {
+function Form({ s, glass, glow, fade }: { s: Specialty | null; glass: HoloMaterial; glow: THREE.ShaderMaterial; fade: () => number }) {
   if (!s) return <Constellation fade={fade} />
   if (s.form === 'ribbon') return <Ribbon fade={fade} />
   if (s.form === 'column') return <Column glass={glass} glow={glow} />
@@ -116,7 +118,7 @@ export function SpecialtiesWorld() {
   const { camera, size } = useThree()
   const slots = useRef<(THREE.Group | null)[]>([])
   const dims = useRef<number[]>(Array(SPECIALTY_SLOTS).fill(1))
-  const glass = useMemo(() => createGlass({ color: '#8AF3FF', rim: 1.25, body: 0.06, power: 2.1 }), [])
+  const glass = useMemo(() => createHolo({ color: '#8AF3FF', size: 1.0, lines: 0.45 }), [])
   const glow = useMemo(() => createGlow('#3FD6CF', 1.8), [])
   const tmp = useMemo(() => new THREE.Vector3(), [])
   const fades = useMemo(() => Array.from({ length: SPECIALTY_SLOTS }, (_, i) => () => presence() * dims.current[i]), [presence])
@@ -139,7 +141,6 @@ export function SpecialtiesWorld() {
       }
     }
     glass.uniforms.uFade.value = pr * dims.current[1]
-    glass.uniforms.uTime.value = state.clock.elapsedTime
     glow.uniforms.uFade.value = pr * dims.current[1]
   })
 

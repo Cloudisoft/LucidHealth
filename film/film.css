@@ -1,0 +1,73 @@
+@import '@fontsource-variable/manrope';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource/jetbrains-mono/400.css';
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #050f1e; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: 'Manrope Variable', system-ui, sans-serif; color: #eef4f8; }
+#gl { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+#glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 55% at 72% 48%, rgba(18, 163, 160, 0.10), transparent 70%),
+    linear-gradient(90deg, rgba(5, 15, 30, 0.72) 0%, rgba(5, 15, 30, 0.35) 34%, rgba(5, 15, 30, 0) 52%),
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(2, 8, 18, 0.75) 100%);
+}
+#ui { position: absolute; inset: 0; }
+
+.bar { position: absolute; left: 96px; right: 96px; display: flex; align-items: center; justify-content: space-between; }
+.bar.top { top: 64px; }
+.bar.bottom { bottom: 60px; align-items: flex-end; }
+.lockup { display: flex; align-items: center; gap: 16px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; }
+.lockup img { width: 44px; height: 44px; border-radius: 12px; }
+.mono { font-family: 'JetBrains Mono', monospace; font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(238, 244, 248, 0.55); }
+.mono b { color: #3fd6cf; font-weight: 400; }
+
+.chapters { display: flex; gap: 34px; }
+.chapter { position: relative; padding-top: 18px; color: rgba(238, 244, 248, 0.32); transition: none; }
+.chapter i { position: absolute; left: 0; top: 0; height: 2px; width: 100%; background: rgba(238, 244, 248, 0.12); overflow: hidden; }
+.chapter i s { position: absolute; inset: 0; background: linear-gradient(90deg, #12a3a0, #8af3ff); transform-origin: left; transform: scaleX(0); }
+
+.sc { position: absolute; left: 150px; top: 268px; width: 820px; }
+.eyebrow { display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 16px; letter-spacing: 0.24em; text-transform: uppercase; color: #3fd6cf; margin-bottom: 30px; }
+.eyebrow::before { content: ''; width: 44px; height: 1px; background: currentColor; opacity: 0.7; }
+.h { font-weight: 300; font-size: 86px; line-height: 1.02; letter-spacing: -0.035em; color: #fff; }
+.h .ln { display: block; white-space: nowrap; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.h .w { display: inline-block; white-space: pre; will-change: transform; }
+.h em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 1.1em; letter-spacing: -0.01em; color: #5fe3db; }
+.p { margin-top: 28px; max-width: 690px; font-size: 25px; line-height: 1.5; color: rgba(238, 244, 248, 0.72); }
+
+.card {
+  position: absolute; left: 150px; top: 700px; width: 690px; border-radius: 22px; padding: 26px 30px;
+  background: linear-gradient(180deg, rgba(20, 44, 76, 0.62), rgba(10, 26, 48, 0.62));
+  border: 1px solid rgba(138, 243, 255, 0.16);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+}
+.card-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.live { display: flex; align-items: center; gap: 10px; color: #3fd6cf; }
+.live::before { content: ''; width: 9px; height: 9px; border-radius: 9px; background: #3fd6cf; box-shadow: 0 0 14px #3fd6cf; }
+.row { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-top: 1px solid rgba(238, 244, 248, 0.08); font-size: 22px; color: rgba(238, 244, 248, 0.9); }
+.pill { font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(238, 244, 248, 0.16); color: rgba(238, 244, 248, 0.6); white-space: nowrap; }
+.pill.ok { border-color: rgba(63, 214, 207, 0.5); color: #8af3ff; background: rgba(18, 163, 160, 0.16); }
+.pill.warn { border-color: rgba(242, 106, 75, 0.55); color: #ffb3a1; background: rgba(242, 106, 75, 0.12); }
+.swatch { display: inline-block; width: 30px; height: 3px; border-radius: 3px; margin-right: 16px; vertical-align: middle; }
+.track { height: 4px; border-radius: 4px; background: rgba(238, 244, 248, 0.1); overflow: hidden; width: 180px; }
+.track s { display: block; height: 100%; background: linear-gradient(90deg, #12a3a0, #8af3ff); transform-origin: left; }
+
+.photo {
+  position: absolute; left: 1050px; top: 214px; width: 740px; height: 520px; border-radius: 26px; overflow: hidden;
+  border: 1px solid rgba(138, 243, 255, 0.2); box-shadow: 0 40px 120px rgba(0, 0, 0, 0.5);
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 20, 38, 0) 45%, rgba(7, 20, 38, 0.75) 100%), linear-gradient(90deg, rgba(18, 163, 160, 0.12), transparent 60%); }
+.photo .tag { position: absolute; left: 28px; bottom: 26px; z-index: 2; display: flex; gap: 12px; }
+.chip-tag { font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; padding: 9px 14px; border-radius: 99px; background: rgba(7, 20, 38, 0.6); border: 1px solid rgba(138, 243, 255, 0.25); color: #bff8fb; backdrop-filter: blur(8px); }
+
+.label3d { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); font-family: 'JetBrains Mono', monospace; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; padding: 8px 13px; border-radius: 99px; white-space: nowrap; background: rgba(7, 20, 38, 0.55); border: 1px solid rgba(138, 243, 255, 0.3); color: #bff8fb; }
+.label3d.code { font-size: 18px; padding: 9px 16px; color: #fff; border-color: rgba(138, 243, 255, 0.55); background: rgba(18, 163, 160, 0.28); }
+.label3d.bad { border-color: rgba(242, 106, 75, 0.6); color: #ffb3a1; background: rgba(242, 106, 75, 0.14); }
+
+.cta { display: inline-flex; align-items: center; gap: 16px; margin-top: 44px; padding: 22px 34px; border-radius: 99px; background: linear-gradient(90deg, #12a3a0, #3fd6cf); color: #04121f; font-weight: 700; font-size: 19px; letter-spacing: 0.14em; text-transform: uppercase; box-shadow: 0 0 60px rgba(63, 214, 207, 0.35); }
+.small { margin-top: 26px; font-size: 21px; color: rgba(238, 244, 248, 0.55); }
+#fade { position: absolute; inset: 0; background: #050f1e; pointer-events: none; }

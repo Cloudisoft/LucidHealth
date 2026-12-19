@@ -5,6 +5,10 @@ import { services, cta } from '../content/site'
 import { ui, useUI } from '../lib/store'
 import { useGo } from '../components/Nav'
 import { track } from '../lib/analytics'
+import { Photo } from '../components/Photo'
+import { photos } from '../content/photos'
+
+const GROUP_PHOTO = { access: photos.frontDesk, coding: photos.physicianReview, payments: photos.billingSpecialist, insight: photos.physicalTherapy } as const
 
 export function Services() {
   const active = useUI((s) => s.activeService)
@@ -23,7 +27,7 @@ export function Services() {
   return (
     <Section id="services" world={5} labelledBy="services-title">
       <div className="scrim">
-        <Reveal><p data-r className="eyebrow mb-5">{services.eyebrow}</p></Reveal>
+        <Reveal><p data-r className="eyebrow chapter mb-5">{services.eyebrow}</p></Reveal>
         <SplitHeading id="services-title" text={services.title} />
         <Reveal><p data-r className="lede mt-5">{services.body}</p></Reveal>
       </div>
@@ -42,9 +46,12 @@ export function Services() {
           </button>
         ))}
       </div>
-      <div id="svc-panel" role="tabpanel" aria-labelledby={`svc-tab-${active}`} className="glass-panel mt-3 p-6">
+      <div id="svc-panel" role="tabpanel" aria-labelledby={`svc-tab-${active}`} className="glass-panel mt-3 overflow-hidden">
         <div key={g.key} className="animate-[fadein_.5s_ease]">
-          <h3 className="font-display text-xl font-semibold text-white">{g.title}</h3>
+          <Photo photo={GROUP_PHOTO[g.key as keyof typeof GROUP_PHOTO] ?? photos.billingSpecialist} className="aspect-[21/9] !rounded-none !shadow-none" />
+          <div className="p-6 pt-5">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-teal-light">{g.n} · Service group</p>
+          <h3 className="mt-1 font-display text-2xl font-light tracking-[-0.02em] text-white">{g.title}</h3>
           <ul className="mt-4 divide-y divide-white/[0.07]">
             {g.lines.map((l) => (
               <li key={l.name} className="py-3">
@@ -53,6 +60,7 @@ export function Services() {
               </li>
             ))}
           </ul>
+          </div>
         </div>
       </div>
       <Reveal className="mt-4 rounded-2xl border border-dashed border-teal-light/40 p-5">

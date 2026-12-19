@@ -6,15 +6,14 @@ export function Hero() {
   const go = useGo()
   return (
     <section id="home" data-world={0} aria-labelledby="hero-title" className="relative flex min-h-[100svh] items-end px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[40svh] sm:px-10 lg:items-center lg:px-[7vw] lg:pb-0 lg:pt-28">
-      <div className="scrim relative z-10 max-w-[46rem]">
+      <div className="scrim relative z-10 max-w-[50rem]">
         <p className="eyebrow intro mb-6 max-w-[22rem] leading-relaxed sm:max-w-none" style={{ animationDelay: '0.5s' }}>
           <span className="mr-3 inline-block h-px w-8 translate-y-[-3px] bg-teal-light align-middle" />
           {hero.eyebrow}
         </p>
-        <h1 id="hero-title" className="h-display text-[clamp(2.5rem,5.6vw,5.6rem)] uppercase leading-[0.95]">
-          <span className="intro block" style={{ animationDelay: '0.75s' }}>{hero.lines[0]}</span>
-          <span className="intro accent block" style={{ animationDelay: '0.95s' }}>{hero.lines[1]}</span>
-          <span className="intro accent block" style={{ animationDelay: '1.1s' }}>{hero.lines[2]}</span>
+        <h1 id="hero-title" className="h-display text-[clamp(2.75rem,6.4vw,6.6rem)] leading-[0.98]">
+          <span className="intro block [text-wrap:balance]" style={{ animationDelay: '0.75s' }}>{hero.lines[0]} {hero.lines[1]}</span>
+          <span className="intro accent block" style={{ animationDelay: '1.0s' }}>{hero.lines[2]}</span>
         </h1>
         <p className="lede intro mt-7 max-w-[34rem]" style={{ animationDelay: '1.25s' }}>{hero.body}</p>
         <div className="intro mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: '1.5s' }}>

@@ -2,7 +2,8 @@ import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useWorld } from '../World'
-import { createGlass } from '../materials/glass'
+import { createHolo } from '../materials/holo'
+import { Holo } from '../Holo'
 import { LightBeam } from '../Atmosphere'
 
 function frameShape(w: number, h: number, r: number, t: number) {
@@ -25,10 +26,7 @@ const LAYERS = 6
 export function TrustWorld({ reduced }: { reduced: boolean }) {
   const { presence } = useWorld()
   const frames = useRef<THREE.Group>(null)
-  const geos = useMemo(() => Array.from({ length: LAYERS }, (_, i) => frameShape(4.6 + i * 0.9, 6 + i * 0.9, 1.4 + i * 0.2, 0.14)), [])
-  const pane = useMemo(() => new THREE.PlaneGeometry(1, 1), [])
-  const mats = useMemo(() => Array.from({ length: LAYERS }, (_, i) => createGlass({ color: i === 0 ? '#8AF3FF' : '#3FD6CF', rim: 1.0, body: 0.05, power: 1.8 })), [])
-  const paneMat = useMemo(() => createGlass({ color: '#8AF3FF', rim: 0.4, body: 0.035, power: 1.2 }), [])
+  const mats = useMemo(() => Array.from({ length: LAYERS }, (_, i) => createHolo({ color: i === 0 ? '#8AF3FF' : '#3FD6CF', size: 0.9, lines: 0.55 - i * 0.05 })), [])
 
   // calm, ordered stream of data passing through the layers
   const stream = useMemo(() => {
@@ -60,8 +58,7 @@ export function TrustWorld({ reduced }: { reduced: boolean }) {
     const pr = presence()
     if (pr <= 0) return
     const t = state.clock.elapsedTime
-    mats.forEach((m, i) => { m.uniforms.uFade.value = pr * (1 - i * 0.1); m.uniforms.uTime.value = t })
-    paneMat.uniforms.uFade.value = pr
+    mats.forEach((m, i) => { m.uniforms.uFade.value = pr * (1 - i * 0.1) })
     stream.mat.uniforms.uTime.value = reduced ? 0 : t
     stream.mat.uniforms.uFade.value = pr
     stream.mat.uniforms.uPixel.value = state.gl.getPixelRatio()
@@ -73,11 +70,8 @@ export function TrustWorld({ reduced }: { reduced: boolean }) {
   return (
     <group>
       <group ref={frames}>
-        {geos.map((g, i) => (
-          <group key={i} position={[0, 0, 1 - i * 2.6]}>
-            <mesh geometry={g} material={mats[i]} />
-            {i % 2 === 0 && <mesh geometry={pane} material={paneMat} scale={[4.3 + i * 0.9, 5.7 + i * 0.9, 1]} position={[0, 0, 0.04]} />}
-          </group>
+        {mats.map((m, i) => (
+          <Holo key={i} position={[0, 0, 1 - i * 2.6]} mat={m} geo={() => frameShape(4.6 + i * 0.9, 6 + i * 0.9, 1.4 + i * 0.2, 0.14)} count={1300 - i * 120} edges={40} seed={120 + i} />
         ))}
       </group>
       <points geometry={stream.geo} material={stream.mat} frustumCulled={false} />

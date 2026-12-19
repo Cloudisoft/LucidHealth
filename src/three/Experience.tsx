@@ -8,6 +8,7 @@ import { frame, ui } from '../lib/store'
 import { CameraRig } from './CameraRig'
 import { Dust, Sky } from './Atmosphere'
 import { World } from './World'
+import { HoloClock } from './Holo'
 import { W, WORLDS } from './layout'
 import { FOG_FAR, FOG_NEAR } from './palette'
 import { HeroCore } from './worlds/HeroCore'
@@ -21,6 +22,7 @@ import { TrustWorld } from './worlds/TrustWorld'
 import { FinaleWorld } from './worlds/FinaleWorld'
 
 function Effects({ enabled }: { enabled: boolean }) {
+  useEffect(() => { frame.postfx = enabled; frame.invalidate?.() }, [enabled])
   if (!enabled) return null
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
@@ -93,6 +95,7 @@ export default function Experience({ reduced }: { reduced: boolean }) {
       <Sky />
       <Dust count={q.dust} />
       <CameraRig reduced={reduced} />
+      <HoloClock />
 
       <World index={W.hero} reach={1.2}><HeroCore count={q.particles} reduced={reduced} /></World>
       <World index={W.visit}><VisitWorld /></World>

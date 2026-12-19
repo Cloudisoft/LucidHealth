@@ -2,19 +2,25 @@ import { Section } from './Section'
 import { SplitHeading, Reveal } from '../components/Reveal'
 import { about, verified } from '../content/site'
 import { pricingModels, onboardingTimeline } from '../content/company'
+import { Photo } from '../components/Photo'
+import { photos } from '../content/photos'
 
 export function About() {
   const models = verified.pricingModels ? pricingModels.filter((m) => m.offered) : []
   return (
     <Section id="about" world={9} labelledBy="about-title">
       <div className="scrim">
-        <Reveal><p data-r className="eyebrow mb-5">{about.eyebrow}</p></Reveal>
+        <Reveal><p data-r className="eyebrow chapter mb-5">{about.eyebrow}</p></Reveal>
         <SplitHeading id="about-title" text={about.title} />
         <Reveal className="mt-6 space-y-4">
           {about.body.map((p) => <p data-r key={p} className="lede">{p}</p>)}
         </Reveal>
       </div>
-      <Reveal className="mt-8">
+      <Reveal className="mt-8 grid grid-cols-2 gap-3">
+        <div data-r><Photo photo={photos.frontDesk} tags={['Front office']} className="aspect-[4/3]" sizes="(min-width: 1024px) 17rem, 46vw" /></div>
+        <div data-r className="translate-y-6"><Photo photo={photos.billingSpecialist} tags={['Billing & follow-up']} className="aspect-[4/3]" sizes="(min-width: 1024px) 17rem, 46vw" /></div>
+      </Reveal>
+      <Reveal className="mt-12">
         <p data-r className="font-mono text-[11px] uppercase tracking-[0.2em] text-teal-light">Who we work with</p>
         <ul data-r className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
           {about.serve.map((s) => (

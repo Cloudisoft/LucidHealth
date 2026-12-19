@@ -20,15 +20,19 @@ export function SplitHeading({ as: Tag = 'h2', text, accent, className = 'h-sect
     return () => ctx.revert()
   }, [text])
   const render = (s: string, cls?: string) =>
-    s.split(' ').map((w, i) => (
+    s.split(' ').filter(Boolean).map((w, i) => (
       <span className="word" key={`${cls}-${i}`}>
         <span className={cls}>{w}&nbsp;</span>
       </span>
     ))
+  // "Plain words *accent words*" → the starred part is set in the italic serif accent
+  const [plain, marked] = text.includes('*') ? [text.slice(0, text.indexOf('*')), text.slice(text.indexOf('*') + 1).replace(/\*$/, '')] : [text, '']
+  const label = `${plain}${marked}${accent ? ' ' + accent : ''}`.replace(/\s+/g, ' ').trim()
   return (
-    <Tag ref={ref} className={className} id={id} aria-label={accent ? `${text} ${accent}` : text}>
+    <Tag ref={ref} className={className} id={id} aria-label={label}>
       <span aria-hidden="true">
-        {render(text)}
+        {render(plain)}
+        {marked && render(marked, 'accent')}
         {accent && (<><br />{render(accent, 'accent')}</>)}
       </span>
     </Tag>

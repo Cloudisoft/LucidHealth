@@ -2,7 +2,9 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useWorld } from '../World'
-import { createGlass, createGlow, createInstancedGlow, createLineMat } from '../materials/glass'
+import { createGlow, createInstancedGlow, createLineMat } from '../materials/glass'
+import { createHolo } from '../materials/holo'
+import { Holo } from '../Holo'
 import { fogFade } from '../materials/glsl'
 import { projectAnchor, hideAnchor, gate } from '../Anchors'
 import { WORLDS } from '../layout'
@@ -40,7 +42,7 @@ export function InjuryWorld({ reduced }: { reduced: boolean }) {
   const { presence } = useWorld()
   const { camera, size } = useThree()
   const caseRef = useRef<THREE.Group>(null)
-  const docs = useRef<(THREE.Mesh | null)[]>([])
+  const docs = useRef<(THREE.Group | null)[]>([])
   const packets = useRef<THREE.InstancedMesh>(null)
 
   const grid = useMemo(
@@ -56,10 +58,10 @@ export function InjuryWorld({ reduced }: { reduced: boolean }) {
     }),
     [],
   )
-  const glass = useMemo(() => createGlass({ color: '#8AF3FF', rim: 1.2, body: 0.07, power: 2.0 }), [])
-  const docGlass = useMemo(() => createGlass({ color: '#EEF4F8', rim: 0.9, body: 0.1, power: 1.6 }), [])
+  const glass = useMemo(() => createHolo({ color: '#8AF3FF', size: 1.0, lines: 0.5 }), [])
+  const docGlass = useMemo(() => createHolo({ color: '#EEF4F8', size: 0.8, lines: 0.5 }), [])
   const glow = useMemo(() => createGlow('#3FD6CF', 1.8), [])
-  const pkMat = useMemo(() => createInstancedGlow(2.0), [])
+  const pkMat = useMemo(() => createInstancedGlow(1.3), [])
   const lineMat = useMemo(() => createLineMat(true), [])
 
   const lanes = useMemo(() => LANES.map((_, k) => {
@@ -90,7 +92,6 @@ export function InjuryWorld({ reduced }: { reduced: boolean }) {
     const t = state.clock.elapsedTime
     for (const m of [grid, glass, docGlass, glow, pkMat, lineMat]) m.uniforms.uFade.value = pr
     grid.uniforms.uTime.value = t
-    glass.uniforms.uTime.value = t
 
     // 9s loop: case arrives, documentation stacks, then holds
     const loop = reduced ? 8 : t % 9
@@ -137,29 +138,27 @@ export function InjuryWorld({ reduced }: { reduced: boolean }) {
       <lineSegments geometry={laneGeo} material={lineMat} />
       {/* the case */}
       <group ref={caseRef}>
-        <mesh material={glass}><boxGeometry args={[0.9, 0.9, 0.9]} /></mesh>
-        <mesh material={glow} scale={0.2}><boxGeometry args={[1, 1, 1]} /></mesh>
+        <Holo mat={glass} geo={() => new THREE.BoxGeometry(0.9, 0.9, 0.9)} count={700} seed={91} />
+        <mesh material={glow} scale={0.09}><boxGeometry args={[1, 1, 1]} /></mesh>
       </group>
       {/* documentation layers */}
       {Array.from({ length: 4 }, (_, i) => (
-        <mesh key={i} ref={(el) => (docs.current[i] = el)} material={docGlass} rotation={[-Math.PI / 2, 0, 0.08 * i]}>
-          <boxGeometry args={[1.3, 1.7, 0.03]} />
-        </mesh>
+        <Holo key={i} ref={(el) => (docs.current[i] = el)} mat={docGlass} rotation={[-Math.PI / 2, 0, 0.08 * i]} geo={() => new THREE.BoxGeometry(1.3, 1.7, 0.03)} count={420} seed={92 + i} />
       ))}
       {/* carrier stations */}
       {LANES.map((z, k) => (
         <group key={k} position={[CARRIER_X, 0, z]}>
-          <mesh material={glass} position={[0, 0.7, 0]}><boxGeometry args={[0.18, 1.4, 1.5]} /></mesh>
-          <mesh material={glow} position={[0, 0.02, 0]} scale={[0.6, 0.02, 1.6]}><boxGeometry args={[1, 1, 1]} /></mesh>
+          <Holo mat={glass} position={[0, 0.7, 0]} geo={() => new THREE.BoxGeometry(0.18, 1.4, 1.5)} count={520} seed={100 + k} />
+          <mesh material={glow} position={[0, 0.02, 0]} scale={[0.03, 0.01, 1.5]}><boxGeometry args={[1, 1, 1]} /></mesh>
         </group>
       ))}
       {/* follow-up ring */}
       <group position={[FOLLOW.x, 0.4, 0]}>
-        <mesh material={glass} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.7, 0.06, 16, 64]} /></mesh>
-        <mesh material={glow} scale={0.16}><sphereGeometry args={[1, 16, 12]} /></mesh>
+        <Holo mat={glass} rotation={[Math.PI / 2, 0, 0]} geo={() => new THREE.TorusGeometry(0.7, 0.06, 12, 64)} count={600} edges={0} seed={110} />
+        <mesh material={glow} scale={0.08}><sphereGeometry args={[1, 16, 12]} /></mesh>
       </group>
       <instancedMesh ref={packets} args={[undefined, undefined, PK]} material={pkMat} frustumCulled={false}>
-        <boxGeometry args={[1, 0.5, 1]} />
+        <sphereGeometry args={[0.5, 12, 8]} />
         <instancedBufferAttribute attach="instanceColor" args={[new Float32Array(PK * 3).fill(1), 3]} />
       </instancedMesh>
     </group>

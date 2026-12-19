@@ -1,5 +1,5 @@
-@import '@fontsource/poppins/500.css';
-@import '@fontsource/poppins/600.css';
+@import '@fontsource-variable/manrope';
+@import '@fontsource/instrument-serif/400-italic.css';
 @import '@fontsource-variable/inter';
 @import '@fontsource/jetbrains-mono/400.css';
 
@@ -16,10 +16,14 @@ body { @apply bg-midnight font-sans text-mist antialiased; overflow-x: hidden; }
 
 @layer components {
   .eyebrow { @apply font-mono text-[11px] uppercase tracking-eyebrow text-teal-light; }
-  .h-display { @apply font-display font-semibold tracking-[-0.02em] text-white; }
-  .h-section { @apply font-display text-[clamp(2rem,4.6vw,3.6rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-white; }
+  .chapter { @apply flex items-center gap-3; }
+  .chapter::before { content: ''; @apply h-px w-8 shrink-0 bg-current opacity-60; }
+  .h-display { @apply font-display font-light tracking-[-0.035em] text-white; }
+  .h-section { @apply font-display text-[clamp(2.2rem,4.7vw,3.9rem)] font-light leading-[1.03] tracking-[-0.035em] text-white; }
+  /* the italic serif tail used across headings (the "One Ecosystem." move) */
+  .serif { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.005em; font-size: 1.08em; color: #5FE3DB; }
   .lede { @apply text-[clamp(1rem,1.25vw,1.15rem)] leading-relaxed text-mist/80; }
-  .accent { background: linear-gradient(100deg, #3FD6CF 0%, #8AF3FF 55%, #3FD6CF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .accent { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.005em; font-size: 1.08em; color: #5FE3DB; }
 
   .btn { @apply relative inline-flex min-h-[48px] items-center justify-center gap-3 rounded-full px-6 text-[13px] font-semibold uppercase tracking-[0.14em] transition duration-300; }
   .btn-primary { @apply btn bg-teal text-midnight hover:bg-teal-light; box-shadow: 0 0 0 1px rgba(127,246,238,.35), 0 10px 40px -10px rgba(18,163,160,.8); }
@@ -31,7 +35,7 @@ body { @apply bg-midnight font-sans text-mist antialiased; overflow-x: hidden; }
   .scrim::before { content: ''; position: absolute; inset: -18% -22%; z-index: -1; pointer-events: none;
     background: radial-gradient(closest-side, rgba(7,20,38,.82), rgba(7,20,38,.5) 55%, transparent); }
 
-  .glass-panel { @apply rounded-2xl; background: linear-gradient(160deg, rgba(18,41,74,.62), rgba(7,20,38,.55)); box-shadow: inset 0 0 0 1px rgba(138,243,255,.12), 0 30px 80px -40px rgba(0,0,0,.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .glass-panel { @apply rounded-[1.25rem]; background: linear-gradient(160deg, rgba(18,41,74,.62), rgba(7,20,38,.55)); box-shadow: inset 0 0 0 1px rgba(138,243,255,.12), 0 30px 80px -40px rgba(0,0,0,.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .hairline { background: linear-gradient(90deg, rgba(63,214,207,.6), rgba(63,214,207,0)); height: 1px; }
 
   .field { @apply w-full rounded-xl bg-midnight/60 px-4 py-3 text-[15px] text-white placeholder:text-mist/35 transition; box-shadow: inset 0 0 0 1px rgba(238,244,248,.14); }
@@ -71,3 +75,16 @@ body { @apply bg-midnight font-sans text-mist antialiased; overflow-x: hidden; }
 
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* clinical photography cards */
+.photo-card { position: relative; overflow: hidden; border-radius: 1.4rem; isolation: isolate;
+  box-shadow: inset 0 0 0 1px rgba(138,243,255,.16), 0 40px 90px -40px rgba(0,0,0,.9); background: #0b1d36; }
+.photo-card img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform 1.6s cubic-bezier(.2,.7,.1,1); }
+.photo-card:hover img { transform: scale(1.05); }
+.photo-card::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(7,20,38,0) 40%, rgba(7,20,38,.78) 100%), linear-gradient(100deg, rgba(18,163,160,.16), transparent 55%); }
+.tag-chip { @apply rounded-full px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan; background: rgba(7,20,38,.6); box-shadow: inset 0 0 0 1px rgba(138,243,255,.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+/* desktop pill navigation */
+.navpill { background: rgba(9,24,44,.55); box-shadow: inset 0 0 0 1px rgba(138,243,255,.12), 0 20px 50px -25px rgba(0,0,0,.8); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); }
+.navpill a[data-active='true'] { color: #fff; background: rgba(18,163,160,.2); box-shadow: inset 0 0 0 1px rgba(63,214,207,.45); }

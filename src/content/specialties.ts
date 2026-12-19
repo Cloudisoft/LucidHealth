@@ -75,8 +75,8 @@ export const supportedSpecialties = specialties.filter((s) => s.supported)
 export const getSpecialty = (slug: string) => supportedSpecialties.find((s) => s.slug === slug)
 
 export const specialtiesCopy = {
-  eyebrow: '06 — Specialties we support',
-  title: 'Built around how your specialty actually bills.',
+  eyebrow: 'Chapter 06 — Specialties we support',
+  title: 'Built around how your specialty *actually bills.*',
   body: 'We support physical therapy, chiropractic and pain management practices, along with multi-specialty groups and more.',
   more: 'Multi-specialty & more',
   moreBody: 'Running a different specialty or a multi-specialty group? Tell us how your practice bills and we’ll tell you plainly whether we’re a fit.',

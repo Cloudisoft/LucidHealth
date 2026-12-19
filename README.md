@@ -85,3 +85,30 @@ Railway variables:
 ## Analytics
 
 `src/lib/analytics.ts` sends events (`cta_click`, `nav_click`, `stage_view`, `service_view`, `form_submit`, `form_error`) to Google Tag Manager's `dataLayer`, Plausible, or `window.lucidTrack` if any is present. No tracker is bundled and no form values are ever sent.
+
+## Motion film (30 seconds)
+
+`film/` is a standalone three.js piece that explains what Lucid Health does in six chapters
+(access, coding, claims, payments, AR & denials, reporting) and ends on the audit call to action.
+It is deterministic: `window.renderFrame(t)` draws the exact frame for time `t`, so it can be
+rendered to video frame by frame. All copy comes from verified content in `src/content/site.ts`.
+
+```bash
+npx vite --config vite.film.config.ts          # preview it playing at http://localhost:5173
+npx vite build --config vite.film.config.ts    # build it to .film-dist
+node scripts/render-film.mjs                   # render → public/media/*.mp4, *.webm, poster
+node scripts/render-film.mjs --stills 3,9,27   # review stills only
+```
+
+The render needs Playwright with Chromium and ffmpeg (libx264, libvpx-vp9). The home page plays
+the film muted and inline while it is on screen (`src/sections/Film.tsx`), waits for a click
+when the visitor prefers reduced motion, and lists the film's text below it.
+
+## Photography
+
+`public/img/*.webp` are the four photos from the Lucid Health company profile, listed with alt
+text in `src/content/photos.ts`. `scripts/clean-photos.py` blanks the computer screens (they
+showed patient-record-like data) and removes a third-party practice logo and a staff name badge;
+`scripts/prepare-photos.mjs` exports the 900 px and 1600 px WebP files. To add photography
+(chiropractic, pain management and clinic interiors would help most), add licensed images the
+same way and reference them from `photos.ts`.
