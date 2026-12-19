@@ -1,43 +1,59 @@
-import { useLayoutEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { LegalPage, Reach } from './LegalPage'
 import { company } from '../content/site'
-import { ui } from '../lib/store'
-import { useSeo } from '../lib/seo'
 
 /**
- * Plain description of what this website actually does with form data.
- * Have it reviewed by legal / compliance before launch.
+ * Adapted from the LucidAccuracy privacy policy for the Lucid Health website.
+ * Have it reviewed by legal / compliance before relying on it.
  */
 export function PrivacyPage() {
-  useSeo({ title: 'Privacy Notice | Lucid Health', description: 'How the Lucid Health website handles the information you send through it.', path: '/privacy' })
-  useLayoutEffect(() => { ui.set({ mode: { kind: 'page' } }); window.scrollTo(0, 0) }, [])
   return (
-    <main id="main" className="relative z-10 mx-auto max-w-3xl px-5 pb-24 pt-32 sm:px-10">
-      <p className="eyebrow">Privacy notice</p>
-      <h1 className="h-section mt-4">How this website handles your information</h1>
-      <div className="mt-10 space-y-8 leading-relaxed text-mist/80 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-white">
-        <section>
-          <h2>What we collect</h2>
-          <p className="mt-2">When you send a request through our form, we receive what you enter: your name, email address, and optionally your phone number, practice name, specialty, state, the services you’re interested in and your message. We also record the page you sent it from and the time.</p>
-        </section>
-        <section>
-          <h2>Please don’t send patient information</h2>
-          <p className="mt-2">This form is for business enquiries only. Do not include protected health information (PHI) or any patient details. Patient data is only ever exchanged under a written agreement with your practice.</p>
-        </section>
-        <section>
-          <h2>How we use it</h2>
-          <p className="mt-2">We use your details only to respond to your request and discuss services with you. We do not sell your information.</p>
-        </section>
-        <section>
-          <h2>Where it’s kept</h2>
-          <p className="mt-2">Form submissions are stored on our website server and forwarded by email to our team. This website does not set advertising cookies and does not load third-party trackers by default.</p>
-        </section>
-        <section>
-          <h2>Your choices</h2>
-          <p className="mt-2">You can ask us to access, correct or delete the information you sent{company.email ? <> by emailing <a className="text-teal-light underline" href={`mailto:${company.email}`}>{company.email}</a></> : ' by replying to any message from us'}.</p>
-        </section>
-      </div>
-      <Link to="/" className="btn-ghost mt-12">Back to home</Link>
-    </main>
+    <LegalPage
+      eyebrow="Privacy policy"
+      title="How Lucid Health handles your information"
+      description="How the Lucid Health website collects, uses and protects the information you send through it."
+      path="/privacy"
+      intro={<>This policy explains how Lucid Health, part of {company.parent.name} (“we”, “us”), handles personal information collected through this website and in the course of providing our services.</>}
+    >
+      <section>
+        <h2>Information we collect</h2>
+        <ul>
+          <li>Details you send through our form: your name, email address, and optionally your phone number, practice name, specialty, state, the services you’re interested in and your message.</li>
+          <li>The page you sent the form from and the time it was sent.</li>
+          <li>Basic technical information that web servers record, such as IP address and browser type.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Please don’t send patient information</h2>
+        <p className="mt-2">Our website and form are for business enquiries only. Do not include protected health information (PHI) or any patient details. Patient data is exchanged only under a written agreement with your practice, never through this website.</p>
+      </section>
+      <section>
+        <h2>How we use information</h2>
+        <ul>
+          <li>To reply to your enquiry and discuss the services you ask about.</li>
+          <li>To operate, secure and improve this website.</li>
+          <li>To meet legal and regulatory obligations.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Sharing</h2>
+        <p className="mt-2">We do not sell personal information. We share it only within {company.parent.name} to answer your request, with service providers who process it on our behalf (such as website hosting and email delivery), and where the law requires.</p>
+      </section>
+      <section>
+        <h2>Cookies and tracking</h2>
+        <p className="mt-2">This website does not set advertising cookies and does not load third-party trackers by default.</p>
+      </section>
+      <section>
+        <h2>Retention and security</h2>
+        <p className="mt-2">Form submissions are stored on our website server and forwarded by email to our team. We keep personal information for as long as it is needed for the purposes above and apply reasonable technical and organizational measures to protect it. The website is served over HTTPS.</p>
+      </section>
+      <section>
+        <h2>Your rights</h2>
+        <p className="mt-2">Depending on where you live, you may have rights to access, correct, delete or restrict the use of your personal information. To make a request, email <Reach />.</p>
+      </section>
+      <section>
+        <h2>Contact</h2>
+        <p className="mt-2">Questions about this policy can be sent to <Reach phone />.</p>
+      </section>
+    </LegalPage>
   )
 }

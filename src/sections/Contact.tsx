@@ -1,8 +1,6 @@
-import { Link } from 'react-router-dom'
 import { SplitHeading, Reveal } from '../components/Reveal'
 import { ContactForm } from '../components/ContactForm'
-import { audit, company, footer } from '../content/site'
-import { LogoMark } from '../components/Logo'
+import { audit, company } from '../content/site'
 
 export function Contact() {
   const channels = [
@@ -46,7 +44,7 @@ export function Contact() {
                 ))}
               </dl>
             )}
-            {company.address && <p className="mt-4 text-sm text-mist/70">{company.address}</p>}
+            {company.responseTime && <p data-r className="mt-4 text-sm text-mist/70">Someone from our team will contact you {company.responseTime}.</p>}
           </Reveal>
         </div>
         <div className="lg:order-1">
@@ -54,17 +52,6 @@ export function Contact() {
         </div>
       </div>
 
-      <footer className="relative z-10 mt-24 flex flex-col gap-6 border-t border-white/10 pt-8 text-sm text-mist/55 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
-          <LogoMark className="h-7 w-7" />
-          <span>{footer.line}</span>
-        </div>
-        <p className="max-w-md">{footer.scope}</p>
-        <div className="flex gap-5">
-          <Link to="/privacy" className="hover:text-white">Privacy</Link>
-          <span>© {new Date().getFullYear()} Lucid Health</span>
-        </div>
-      </footer>
     </section>
   )
 }

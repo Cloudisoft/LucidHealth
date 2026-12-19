@@ -25,7 +25,7 @@ export const WORLDS: WorldDef[] = [
   { key: 'visit', center: v(0, -1, -48), cam: v(2.5, 2.2, 13), shiftX: -4.2, mobileShiftY: -2.8, mobileDolly: 1.5 },
   { key: 'challenge', center: v(0, 0, -100), cam: v(-5, 3, 16), shiftX: -5.4, mobileShiftY: -3.5, mobileDolly: 1.5 },
   { key: 'clarity', center: v(0, 0, -100), cam: v(9, -1.5, 13), shiftX: -5.4, mobileShiftY: -3.5, mobileDolly: 1.5 },
-  { key: 'cycle', center: v(0, 0, -152), cam: v(0, 6.5, 13.5), shiftX: -4.8, mobileShiftY: -3.2, mobileDolly: 1.55 },
+  { key: 'cycle', center: v(0, 0, -152), cam: v(0, 5.4, 11.2), shiftX: -4.8, mobileShiftY: -3.2, mobileDolly: 1.55 },
   { key: 'services', center: v(0, 0, -204), cam: v(0, 1.4, 14), shiftX: -4.6, mobileShiftY: -3.0, mobileDolly: 1.5 },
   { key: 'specialties', center: v(0, 0, -256), cam: v(0, 1.6, 15), shiftX: -5.4, mobileShiftY: -3.0, mobileDolly: 1.25 },
   { key: 'injury', center: v(0, 0, -308), cam: v(-2.8, 2.2, 14.5), shiftX: -3.9, mobileShiftY: -5.0, mobileDolly: 2.15 },

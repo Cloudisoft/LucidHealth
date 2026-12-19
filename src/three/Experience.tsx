@@ -62,7 +62,14 @@ function Disposer() {
   return null
 }
 
+/**
+ * With "reduce motion" on, the camera snaps between sections instead of flying
+ * (CameraRig gets `reduced`), but the scenes keep their gentle idle animation so
+ * the page never looks frozen — on phones especially, where that setting is
+ * often switched on by battery saver.
+ */
 export default function Experience({ reduced }: { reduced: boolean }) {
+  const idle = false
   const q = useMemo(detectQuality, [])
   const [postfx, setPostfx] = useState(q.postfx)
   const [dpr, setDpr] = useState(q.dpr[1])
@@ -74,7 +81,7 @@ export default function Experience({ reduced }: { reduced: boolean }) {
       dpr={dpr}
       gl={{ antialias: q.tier !== 'high', alpha: false, powerPreference: 'high-performance', stencil: false, depth: true }}
       camera={{ fov: 42, near: 0.1, far: 900, position: [start.center.x + start.cam.x, start.cam.y, start.center.z + start.cam.z] }}
-      frameloop={reduced ? 'demand' : 'always'}
+      frameloop="always"
       onCreated={({ gl, scene }) => {
         gl.setClearColor('#071426')
         gl.toneMapping = THREE.ACESFilmicToneMapping
@@ -97,17 +104,17 @@ export default function Experience({ reduced }: { reduced: boolean }) {
       <CameraRig reduced={reduced} />
       <HoloClock />
 
-      <World index={W.hero} reach={1.2}><HeroCore count={q.particles} reduced={reduced} /></World>
+      <World index={W.hero} reach={1.2}><HeroCore count={q.particles} reduced={idle} /></World>
       <World index={W.visit}><VisitWorld /></World>
-      <World index={W.challenge} span={[W.challenge, W.clarity]}><RevenueNetwork nodes={q.nodes} reduced={reduced} /></World>
-      <World index={W.cycle}><CycleWorld reduced={reduced} /></World>
-      <World index={W.services}><ServicesWorld reduced={reduced} /></World>
+      <World index={W.challenge} span={[W.challenge, W.clarity]}><RevenueNetwork nodes={q.nodes} reduced={idle} /></World>
+      <World index={W.cycle}><CycleWorld reduced={idle} /></World>
+      <World index={W.services}><ServicesWorld reduced={idle} /></World>
       <World index={W.specialties}><SpecialtiesWorld /></World>
-      <World index={W.injury}><InjuryWorld reduced={reduced} /></World>
-      <World index={W.trust}><TrustWorld reduced={reduced} /></World>
-      <World index={W.about} span={[W.about, W.contact]} reach={1.6}><FinaleWorld reduced={reduced} /></World>
+      <World index={W.injury}><InjuryWorld reduced={idle} /></World>
+      <World index={W.trust}><TrustWorld reduced={idle} /></World>
+      <World index={W.about} span={[W.about, W.contact]} reach={1.6}><FinaleWorld reduced={idle} /></World>
 
-      <Effects enabled={postfx && !reduced} />
+      <Effects enabled={postfx} />
       <Disposer />
       <Invalidator />
     </Canvas>

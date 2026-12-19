@@ -192,7 +192,7 @@ app.use(
 );
 
 // Single-page app: known routes get index.html with 200, anything else 404 (still rendered by the app).
-const ROUTES = new Set(['/', '/services', '/revenue-cycle', '/specialties', '/accident-injury-billing', '/about', '/contact', '/privacy']);
+const ROUTES = new Set(['/', '/services', '/revenue-cycle', '/specialties', '/accident-injury-billing', '/about', '/contact', '/privacy', '/terms', '/compliance']);
 const SPECIALTY = /^\/specialties\/(physical-therapy|chiropractic|pain-management)$/;
 const indexHtml = () => readFileSync(join(dist, 'index.html'));
 app.get(['/', '/*splat'], (req, res) => {

@@ -10,13 +10,9 @@ export function useGo() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   return (to: string, section?: string) => {
-    const homePaths = ['/', '/services', '/revenue-cycle', '/specialties', '/accident-injury-billing', '/about', '/contact']
-    if (section && homePaths.includes(pathname) && document.getElementById(section)) {
-      scrollToSection(section)
-      if (pathname !== to) navigate(to, { replace: false, state: { noScroll: true } })
-    } else {
-      navigate(to)
-    }
+    // the section is on this page (the home story, or its own page): glide to it
+    if (section && document.getElementById(section) && (pathname === '/' || pathname === to)) scrollToSection(section)
+    else navigate(to)
   }
 }
 
@@ -26,12 +22,14 @@ export function Nav() {
   const [open, setOpen] = useState(false)
   const [shown, setShown] = useState(false)
   const go = useGo()
+  const navigate = useNavigate()
   const panel = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const rail = useRef<HTMLOListElement>(null)
   const pill = useRef<HTMLDivElement>(null)
   const { pathname } = useLocation()
-  const onHome = !pathname.startsWith('/specialties/') && pathname !== '/privacy'
+  const onHome = pathname === '/'
+  const showPill = !pathname.startsWith('/specialties/') && !['/privacy', '/terms', '/compliance'].includes(pathname)
 
   // the navigation surfaces as the opening sequence settles
   useEffect(() => { const t = setTimeout(() => setShown(true), 700); return () => clearTimeout(t) }, [])
@@ -91,7 +89,7 @@ export function Nav() {
         <Link to="/" onClick={(e) => { if (pathname === '/') { e.preventDefault(); scrollToSection('home') } }} className="pointer-events-auto rounded-xl" aria-label="Lucid Health, home">
           <Logo />
         </Link>
-        {onHome && (
+        {showPill && (
           <nav ref={pill} aria-label="Primary" className="navpill pointer-events-auto absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-0.5 rounded-full p-1.5 min-[1440px]:flex">
             {pillLinks.map((l) => (
               <a key={l.to} href={l.to} onClick={(e) => { e.preventDefault(); click(l.to, l.section) }}
@@ -156,7 +154,7 @@ export function Nav() {
               <li key={l.to} className={`transition-all duration-700 ${open ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`} style={{ transitionDelay: open ? `${120 + i * 55}ms` : '0ms' }}>
                 <a
                   href={l.to}
-                  onClick={(e) => { e.preventDefault(); click(l.to, l.section) }}
+                  onClick={(e) => { e.preventDefault(); setOpen(false); navigate(l.to); track('nav_click', { to: l.to }) }}
                   className="group flex items-baseline gap-5 py-1.5 sm:gap-8"
                 >
                   <span className="w-8 font-mono text-[11px] text-teal-light/80">{String(i + 1).padStart(2, '0')}</span>
@@ -170,7 +168,9 @@ export function Nav() {
               <p className="eyebrow mb-3">Medical billing &amp; revenue cycle management</p>
               {company.email && <p><a className="hover:text-white" href={`mailto:${company.email}`}>{company.email}</a></p>}
               {company.phone && <p><a className="hover:text-white" href={`tel:${company.phone.replace(/[^+\d]/g, '')}`}>{company.phone}</a></p>}
+              {company.responseTime && <p>We reply {company.responseTime}.</p>}
               <p>Serving healthcare providers across the United States.</p>
+              <p className="flex gap-4 pt-2 text-xs"><Link to="/privacy" onClick={() => setOpen(false)} className="hover:text-white">Privacy</Link><Link to="/terms" onClick={() => setOpen(false)} className="hover:text-white">Terms</Link><Link to="/compliance" onClick={() => setOpen(false)} className="hover:text-white">Compliance</Link></p>
             </div>
             <button onClick={() => click('/contact', 'contact')} className="btn-primary self-start">{cta.primary}</button>
           </div>

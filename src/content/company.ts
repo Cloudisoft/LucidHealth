@@ -28,17 +28,34 @@ export interface CompanyInfo {
   contactPerson: ContactPerson | null
   /** e.g. "within one business day" — only if Lucid Health commits to it */
   responseTime: string | null
+  /** Parent company. Lucid Health is a LucidAccuracy business on its own domain. */
+  parent: { name: string; url: string; description: string; markets: string[] }
+  /** Offices as published on the parent company's website */
+  offices: { region: string; lines: string[] }[]
 }
 
 export const company: CompanyInfo = {
   name: 'Lucid Health',
   tagline: null,
-  email: null,
-  phone: null,
+  // Contact details as published on lucidaccuracy.com (contact page, privacy policy and footer)
+  email: 'info@lucidaccuracy.com',
+  phone: '+1 307-999-9564',
   website: null,
   address: null,
   contactPerson: null,
-  responseTime: null,
+  // lucidaccuracy.com contact page: "Someone from our team will contact you within 24–48 hours."
+  responseTime: 'within 24–48 hours',
+  parent: {
+    name: 'LucidAccuracy',
+    url: 'https://lucidaccuracy.com',
+    description: 'a global workforce, technology and AI solutions company',
+    markets: ['United States', 'Canada', 'United Kingdom', 'Europe', 'India', 'Australia'],
+  },
+  offices: [
+    { region: 'California', lines: ['1401 21st St, Ste R', 'Sacramento, CA 95811'] },
+    { region: 'Connecticut', lines: ['2389 Main St, Ste 100', 'Glastonbury, CT 06033'] },
+    { region: 'Ohio', lines: ['6545 Market Ave North, Ste 100', 'Canton, OH 44721'] },
+  ],
 }
 
 /**

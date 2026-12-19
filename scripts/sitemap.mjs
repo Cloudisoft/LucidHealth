@@ -6,7 +6,7 @@ const site = (process.env.SITE_URL || (process.env.RAILWAY_PUBLIC_DOMAIN ? `http
 const pages = [
   ['/', 1.0], ['/services', 0.9], ['/revenue-cycle', 0.8], ['/accident-injury-billing', 0.9], ['/specialties', 0.8],
   ['/specialties/physical-therapy', 0.8], ['/specialties/chiropractic', 0.8], ['/specialties/pain-management', 0.8],
-  ['/about', 0.7], ['/contact', 0.9], ['/privacy', 0.3],
+  ['/about', 0.7], ['/contact', 0.9], ['/privacy', 0.3], ['/terms', 0.3], ['/compliance', 0.4],
 ];
 let robots = 'User-agent: *\nAllow: /\n';
 if (site) {

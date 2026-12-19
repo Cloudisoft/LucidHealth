@@ -8,6 +8,10 @@ import { fogFade } from '../materials/glsl'
 import { projectAnchor, hideAnchor, gate } from '../Anchors'
 import { WORLDS } from '../layout'
 import { INJURY_LABELS } from '../../content/labels'
+import { car, shieldCheck, hardHat } from '../icons'
+
+/** carrier icons, in label order: auto, no-fault, workers' comp */
+const CARRIER_ICONS = [car, shieldCheck, hardHat]
 
 /**
  * Accident & injury: one case, routed to the right carrier.
@@ -137,9 +141,11 @@ export function InjuryWorld({ reduced }: { reduced: boolean }) {
   const sheets = useRef<(THREE.Group | null)[]>([])
   const gates = useRef<(THREE.Group | null)[]>([])
   const core = useRef<THREE.Group>(null)
+  const icons = useRef<(THREE.Group | null)[]>([])
 
   const docMat = useMemo(() => createHolo({ color: '#EEF4F8', size: 0.75, lines: 0.42 }), [])
   const gateMat = useMemo(() => createHolo({ color: '#EEF4F8', size: 0.8, lines: 0.5 }), [])
+  const iconMat = useMemo(() => createHolo({ color: '#5FE3DB', size: 0.75, lines: 0.6 }), [])
   const orbitMat = useMemo(() => createHolo({ color: '#5FE3DB', size: 0.7, lines: 0.3 }), [])
   const coreMat = useMemo(() => createHolo({ color: '#EAF8FA', size: 0.9, lines: 0.55 }), [])
   const flowMat = useMemo(createFlowMat, [])
@@ -209,7 +215,7 @@ export function InjuryWorld({ reduced }: { reduced: boolean }) {
     if (pr <= 0) { INJURY_LABELS.forEach((_, i) => hideAnchor(`injury-${i}`)); return }
     const t = reduced ? 6 : state.clock.elapsedTime
     const step = reduced ? 0 : Math.min(dt, 1 / 30)
-    for (const m of [docMat, gateMat, orbitMat, coreMat, flowMat, pathMat, floor.m]) m.uniforms.uFade.value = pr
+    for (const m of [docMat, gateMat, iconMat, orbitMat, coreMat, flowMat, pathMat, floor.m]) m.uniforms.uFade.value = pr
 
     // dossier: four sheets slide into a fanned stack, hold, then breathe
     const loop = t % 10
@@ -227,6 +233,8 @@ export function InjuryWorld({ reduced }: { reduced: boolean }) {
     gates.current.forEach((g, k) => {
       if (!g) return
       g.rotation.z = t * 0.12 * (k % 2 ? -1 : 1)
+      const ic = icons.current[k]
+      if (ic) ic.rotation.y = Math.sin(t * 0.6 + k) * 0.6
     })
     gateMat.uniforms.uGlow.value = 0.25 + 0.2 * Math.sin(t * 1.6)
     coreMat.uniforms.uGlow.value = 0.3 + 0.3 * Math.sin(t * 2.2)
@@ -277,6 +285,9 @@ export function InjuryWorld({ reduced }: { reduced: boolean }) {
       {/* carrier gates */}
       {GATES.map((g, k) => (
         <group key={k} position={g} rotation={[0, 0.35, 0]}>
+          <group ref={(el) => (icons.current[k] = el)} scale={k === 0 ? 0.24 : 0.26}>
+            <Holo mat={iconMat} geo={CARRIER_ICONS[k]} count={700} seed={130 + k} />
+          </group>
           <group ref={(el) => (gates.current[k] = el)}>
             <Holo mat={gateMat} geo={() => new THREE.TorusGeometry(GATE_R, 0.012, 6, 96)} count={420} edges={0} seed={100 + k} />
             <Holo mat={orbitMat} geo={() => new THREE.RingGeometry(GATE_R * 0.78, GATE_R * 0.8, 64, 1, 0, Math.PI * 1.4)} count={140} edges={0} seed={103 + k} />

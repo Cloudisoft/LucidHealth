@@ -171,7 +171,7 @@ export function HeroCore({ count, reduced }: { count: number; reduced: boolean }
         transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
         uniforms: { uA: { value: 1 } },
         vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-        fragmentShader: `uniform float uA; varying vec2 vUv; ${fogFade} void main(){ float d = length(vUv-0.5); float a = exp(-d*d*60.0) + exp(-d*d*9.0)*0.35; gl_FragColor = vec4(vec3(0.55,0.98,1.0)*a*uA, 1.0); }`,
+        fragmentShader: `uniform float uA; varying vec2 vUv; ${fogFade} void main(){ float d = length(vUv-0.5); float a = (exp(-d*d*60.0) + exp(-d*d*9.0)*0.35) * smoothstep(0.5, 0.3, d); gl_FragColor = vec4(vec3(0.55,0.98,1.0)*a*uA, 1.0); }`,
       }),
     [],
   )
@@ -199,6 +199,7 @@ export function HeroCore({ count, reduced }: { count: number; reduced: boolean }
       lead.current.lookAt(camera.position)
       ;(lead.current.material as THREE.ShaderMaterial).uniforms.uA.value = (1 - THREE.MathUtils.smoothstep(form, 0.15, 0.6)) * presence()
       lead.current.visible = form < 0.7
+      lead.current.quaternion.copy(camera.quaternion)
     }
 
     // pointer → world point on the structure's plane

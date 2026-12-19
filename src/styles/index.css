@@ -10,6 +10,8 @@
 :root { color-scheme: dark; }
 html { background: #071426; -webkit-text-size-adjust: 100%; }
 body { @apply bg-midnight font-sans text-mist antialiased; overflow-x: hidden; }
+/* scrim glows reach past the edges; clip them so phones never get a wider layout viewport */
+#main { overflow-x: clip; }
 ::selection { background: rgba(18, 163, 160, 0.45); color: #fff; }
 
 *:focus-visible { outline: 2px solid #3FD6CF; outline-offset: 3px; border-radius: 6px; }

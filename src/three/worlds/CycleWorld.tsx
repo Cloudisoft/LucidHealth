@@ -3,12 +3,12 @@ import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { ui } from '../../lib/store'
 import { useWorld } from '../World'
-import { createGlow } from '../materials/glass'
 import { createHolo } from '../materials/holo'
 import { Holo } from '../Holo'
 import { fogFade } from '../materials/glsl'
 import { projectAnchor, hideAnchor, gate } from '../Anchors'
 import { WORLDS } from '../layout'
+import { idCard, codeBrackets, paperPlane, coins, cycleArrows, barChart, heartPulse } from '../icons'
 
 const RADIUS = 5.2
 const STAGES = 6
@@ -19,14 +19,15 @@ export function stagePosition(i: number, out: THREE.Vector3) {
   return out.set(Math.cos(a) * RADIUS, 0, Math.sin(a) * RADIUS * 0.82 + 0.6)
 }
 
+/** Each stage is drawn as the thing it handles. */
 function stageGeo(i: number): THREE.BufferGeometry {
   switch (i) {
-    case 0: return new THREE.TorusGeometry(0.62, 0.16, 20, 64)
-    case 1: return new THREE.OctahedronGeometry(0.78, 0)
-    case 2: return new THREE.BoxGeometry(1.05, 0.62, 0.78)
-    case 3: return new THREE.CylinderGeometry(0.72, 0.72, 0.3, 48)
-    case 4: return new THREE.DodecahedronGeometry(0.72, 0)
-    default: return new THREE.IcosahedronGeometry(0.74, 0)
+    case 0: return idCard() // access: eligibility, benefits, authorizations
+    case 1: return codeBrackets() // coding
+    case 2: return paperPlane() // claims sent
+    case 3: return coins() // payments
+    case 4: return cycleArrows() // AR follow-up & denials reworked
+    default: return barChart() // reporting
   }
 }
 
@@ -51,9 +52,8 @@ export function CycleWorld({ reduced }: { reduced: boolean }) {
   const hub = useRef<THREE.Group>(null)
 
   const mats = useMemo(() => Array.from({ length: STAGES }, () => createHolo({ color: '#8AF3FF', size: 1.05, lines: 0.45 })), [])
-  const cores = useMemo(() => Array.from({ length: STAGES }, () => createGlow('#3FD6CF', 1.6)), [])
   const hubGlass = useMemo(() => createHolo({ color: '#3FD6CF', size: 0.8 }), [])
-  const hubCore = useMemo(() => createGlow('#8AF3FF', 1.8), [])
+  const hubCore = useMemo(() => createHolo({ color: '#EEF4F8', size: 0.85, lines: 0.5 }), [])
 
   const arcs = useMemo(() => {
     const p = new THREE.Vector3(), q = new THREE.Vector3()
@@ -78,8 +78,7 @@ export function CycleWorld({ reduced }: { reduced: boolean }) {
         void main(){ vec2 p=(vUv-0.5)*2.0; float r=length(p); float a=atan(p.y,p.x);
           float ring = smoothstep(0.006,0.0,abs(r-0.62)) + smoothstep(0.004,0.0,abs(r-0.74))*0.6 + smoothstep(0.003,0.0,abs(r-0.95))*0.3;
           float ticks = step(0.985, fract(a/6.2831*120.0)) * smoothstep(0.02,0.0,abs(r-0.8));
-          float sweep = smoothstep(0.6, 1.0, fract(a/6.2831 - uTime*0.05)) * smoothstep(0.98, 0.3, r) * 0.15;
-          gl_FragColor = vec4(vec3(0.25,0.84,0.81)*(ring*0.5+ticks*0.6+sweep)*uFade*lhFog(vDepth),1.0); }`,
+          gl_FragColor = vec4(vec3(0.25,0.84,0.81)*(ring*0.5+ticks*0.6)*smoothstep(1.0,0.96,r)*uFade*lhFog(vDepth),1.0); }`,
     }),
     [],
   )
@@ -104,9 +103,8 @@ export function CycleWorld({ reduced }: { reduced: boolean }) {
       const dim = THREE.MathUtils.damp(m.uniforms.uOpacity.value, on ? 1 : 0.42, 5, dt)
       m.uniforms.uOpacity.value = dim
       m.uniforms.uFade.value = pr
-      cores[i].uniforms.uFade.value = pr * (on ? 1 : 0.35)
       if (g) {
-        const target = on ? 1.3 : 0.92
+        const target = (on ? 1.3 : 0.92) * 0.8
         g.scale.setScalar(THREE.MathUtils.damp(g.scale.x, target, 6, dt))
         if (!reduced) {
           g.rotation.y += dt * (on ? 0.7 : 0.18)
@@ -128,6 +126,7 @@ export function CycleWorld({ reduced }: { reduced: boolean }) {
       hub.current.rotation.y += dt * 0.25
       hub.current.children[0].rotation.x += dt * 0.3
       hub.current.children[1].rotation.z += dt * 0.2
+      hub.current.children[2].rotation.y = -hub.current.rotation.y + Math.sin(t * 0.6) * 0.4
     }
   })
 
@@ -140,9 +139,8 @@ export function CycleWorld({ reduced }: { reduced: boolean }) {
         const p = stagePosition(i, new THREE.Vector3())
         return (
           <group key={i} position={p}>
-            <group ref={(el) => (groups.current[i] = el)}>
-              <Holo mat={mats[i]} geo={() => stageGeo(i)} count={i === 3 ? 1100 : 950} edges={i === 0 || i === 3 ? 0 : 20} seed={i + 1} />
-              <mesh material={cores[i]} scale={0.085}><icosahedronGeometry args={[1, 2]} /></mesh>
+            <group ref={(el) => (groups.current[i] = el)} scale={0.75}>
+              <Holo mat={mats[i]} geo={() => stageGeo(i)} count={1100} seed={i + 1} />
             </group>
           </group>
         )
@@ -151,7 +149,7 @@ export function CycleWorld({ reduced }: { reduced: boolean }) {
       <group ref={hub} position={[0, 0.2, 0.6]}>
         <Holo mat={hubGlass} geo={() => new THREE.TorusGeometry(1.25, 0.015, 4, 128)} count={340} edges={0} seed={41} />
         <Holo mat={hubGlass} rotation={[Math.PI / 2, 0, 0]} geo={() => new THREE.TorusGeometry(1.0, 0.015, 4, 128)} count={280} edges={0} seed={42} />
-        <mesh material={hubCore} scale={0.13}><icosahedronGeometry args={[1, 2]} /></mesh>
+        <Holo mat={hubCore} scale={0.42} geo={heartPulse} count={900} seed={43} />
       </group>
     </group>
   )

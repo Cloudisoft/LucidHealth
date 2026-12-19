@@ -124,7 +124,7 @@ export function RevenueNetwork({ nodes, reduced }: { nodes: number; reduced: boo
       )
       p.lerpVectors(b, a, order)
       pos[i * 3] = p.x; pos[i * 3 + 1] = p.y; pos[i * 3 + 2] = p.z
-      const base = r === 0 ? 0.55 : r === 1 ? 0.24 : 0.17
+      const base = r === 0 ? 0.22 : r === 1 ? 0.11 : 0.08
       s.setScalar(base * (1 + 0.15 * Math.sin(t * 2 + ph)))
       q.setFromEuler(e.set(t * 0.3 + ph, t * 0.2, 0))
       m.compose(p, q, s)

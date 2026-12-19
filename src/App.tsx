@@ -7,6 +7,10 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import { Home } from './pages/Home'
 import { SpecialtyPage } from './pages/SpecialtyPage'
 import { PrivacyPage } from './pages/PrivacyPage'
+import { TermsPage } from './pages/TermsPage'
+import { CompliancePage } from './pages/CompliancePage'
+import { SectionPage } from './pages/SectionPage'
+import { SiteFooter } from './components/SiteFooter'
 import { NotFound } from './pages/NotFound'
 import { hasWebGL, prefersReducedMotion } from './lib/quality'
 import { ui, useUI } from './lib/store'
@@ -30,7 +34,7 @@ export default function App() {
   const webgl = useUI((s) => s.webgl)
   const [mount3d, setMount3d] = useState(false)
   const { pathname } = useLocation()
-  const immersive = pathname !== '/privacy' && !pathname.startsWith('/404')
+  const immersive = !['/privacy', '/terms', '/compliance'].includes(pathname) && !pathname.startsWith('/404')
 
   useEffect(() => {
     if (!hasWebGL() || new URLSearchParams(location.search).has('no3d')) { ui.set({ webgl: 'off' }); return }
@@ -58,16 +62,19 @@ export default function App() {
       <Nav />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/services" element={<Home section="services" />} />
-        <Route path="/revenue-cycle" element={<Home section="revenue-cycle" />} />
-        <Route path="/specialties" element={<Home section="specialties" />} />
-        <Route path="/accident-injury-billing" element={<Home section="accident-injury-billing" />} />
-        <Route path="/about" element={<Home section="about" />} />
-        <Route path="/contact" element={<Home section="contact" />} />
+        <Route path="/services" element={<SectionPage key="services" section="services" />} />
+        <Route path="/revenue-cycle" element={<SectionPage key="revenue-cycle" section="revenue-cycle" />} />
+        <Route path="/specialties" element={<SectionPage key="specialties" section="specialties" />} />
+        <Route path="/accident-injury-billing" element={<SectionPage key="accident-injury-billing" section="accident-injury-billing" />} />
+        <Route path="/about" element={<SectionPage key="about" section="about" />} />
+        <Route path="/contact" element={<SectionPage key="contact" section="contact" />} />
         <Route path="/specialties/:slug" element={<SpecialtyPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/compliance" element={<CompliancePage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <SiteFooter />
     </>
   )
 }

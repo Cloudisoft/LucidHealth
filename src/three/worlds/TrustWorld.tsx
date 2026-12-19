@@ -4,29 +4,13 @@ import * as THREE from 'three'
 import { useWorld } from '../World'
 import { createHolo } from '../materials/holo'
 import { Holo } from '../Holo'
-import { LightBeam } from '../Atmosphere'
+import { shieldLock } from '../icons'
 
-function frameShape(w: number, h: number, r: number, t: number) {
-  const rect = (W: number, H: number, R: number) => {
-    const s = new THREE.Shape()
-    s.moveTo(-W / 2 + R, -H / 2)
-    s.lineTo(W / 2 - R, -H / 2); s.quadraticCurveTo(W / 2, -H / 2, W / 2, -H / 2 + R)
-    s.lineTo(W / 2, H / 2 - R); s.quadraticCurveTo(W / 2, H / 2, W / 2 - R, H / 2)
-    s.lineTo(-W / 2 + R, H / 2); s.quadraticCurveTo(-W / 2, H / 2, -W / 2, H / 2 - R)
-    s.lineTo(-W / 2, -H / 2 + R); s.quadraticCurveTo(-W / 2, -H / 2, -W / 2 + R, -H / 2)
-    return s
-  }
-  const outer = rect(w, h, r)
-  outer.holes.push(rect(w - t * 2, h - t * 2, Math.max(0.05, r - t)) as unknown as THREE.Path)
-  return new THREE.ExtrudeGeometry(outer, { depth: 0.08, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2, curveSegments: 16 })
-}
-
-const LAYERS = 6
 
 export function TrustWorld({ reduced }: { reduced: boolean }) {
   const { presence } = useWorld()
-  const frames = useRef<THREE.Group>(null)
-  const mats = useMemo(() => Array.from({ length: LAYERS }, (_, i) => createHolo({ color: i === 0 ? '#8AF3FF' : '#3FD6CF', size: 0.9, lines: 0.55 - i * 0.05 })), [])
+  const shield = useRef<THREE.Group>(null)
+  const mats = useMemo(() => [createHolo({ color: '#EEF4F8', size: 1.15, lines: 0.75 }), createHolo({ color: '#5FE3DB', size: 0.8, lines: 0 })], [])
 
   // calm, ordered stream of data passing through the layers
   const stream = useMemo(() => {
@@ -58,24 +42,25 @@ export function TrustWorld({ reduced }: { reduced: boolean }) {
     const pr = presence()
     if (pr <= 0) return
     const t = state.clock.elapsedTime
-    mats.forEach((m, i) => { m.uniforms.uFade.value = pr * (1 - i * 0.1) })
+    mats.forEach((m) => { m.uniforms.uFade.value = pr })
+    mats[0].uniforms.uGlow.value = 0.25 + 0.2 * Math.sin(t * 1.3)
     stream.mat.uniforms.uTime.value = reduced ? 0 : t
     stream.mat.uniforms.uFade.value = pr
     stream.mat.uniforms.uPixel.value = state.gl.getPixelRatio()
-    if (frames.current && !reduced) {
-      frames.current.children.forEach((c, i) => { c.rotation.z = Math.sin(t * 0.15 + i * 0.5) * 0.02 })
+    if (shield.current && !reduced) {
+      shield.current.rotation.y = Math.sin(t * 0.4) * 0.45
+      shield.current.position.y = Math.sin(t * 0.7) * 0.12
+      shield.current.children[1].rotation.z = t * 0.2
     }
   })
 
   return (
     <group>
-      <group ref={frames}>
-        {mats.map((m, i) => (
-          <Holo key={i} position={[0, 0, 1 - i * 2.6]} mat={m} geo={() => frameShape(4.6 + i * 0.9, 6 + i * 0.9, 1.4 + i * 0.2, 0.14)} count={1300 - i * 120} edges={40} seed={120 + i} />
-        ))}
+      <group ref={shield}>
+        <Holo mat={mats[0]} scale={1.35} geo={shieldLock} count={2600} seed={120} />
+        <Holo mat={mats[1]} geo={() => new THREE.TorusGeometry(2.3, 0.012, 4, 200)} count={700} edges={0} seed={121} />
       </group>
       <points geometry={stream.geo} material={stream.mat} frustumCulled={false} />
-      <LightBeam position={[0, 9, -4]} height={18} radius={6} intensity={0.16} color="#8AF3FF" fade={presence} />
     </group>
   )
 }
