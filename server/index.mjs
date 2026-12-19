@@ -5,9 +5,15 @@
 // Each submission is
 //   1. written to the log (always visible in the Railway dashboard),
 //   2. appended to $DATA_DIR/submissions.jsonl when DATA_DIR is set (a Railway volume),
-//   3. emailed to $NOTIFY_TO when NOTIFY_TO, SMTP_HOST, SMTP_USER and SMTP_PASS are set.
+//   3. emailed to $NOTIFY_TO, through Resend's HTTPS API when RESEND_API_KEY is set
+//      (works on every Railway plan), otherwise through SMTP when SMTP_HOST, SMTP_USER
+//      and SMTP_PASS are set (Railway allows outbound SMTP on the Pro plan only).
 //
-// Environment: PORT, DATA_DIR, NOTIFY_TO, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM, CANONICAL_HOST.
+// The visitor's request never waits on email: once the submission is stored, the
+// email is sent in the background, with short timeouts.
+//
+// Environment: PORT, DATA_DIR, NOTIFY_TO, RESEND_API_KEY, SMTP_HOST, SMTP_PORT, SMTP_USER,
+// SMTP_PASS, MAIL_FROM, CANONICAL_HOST.
 
 import express from 'express';
 import compression from 'compression';
@@ -26,15 +32,36 @@ const canonicalHost = process.env.CANONICAL_HOST; // e.g. lucidhealth.com — re
 
 export const SERVICES = JSON.parse(readFileSync(join(root, 'src/content/contact-services.json'), 'utf8')).map((s) => s.value);
 
-const mailer =
+const smtp =
   notifyTo && process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS
     ? nodemailer.createTransport({
         host: process.env.SMTP_HOST,
         port: Number(process.env.SMTP_PORT || 465),
         secure: Number(process.env.SMTP_PORT || 465) === 465,
         auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+        connectionTimeout: 10_000,
+        greetingTimeout: 10_000,
+        socketTimeout: 20_000,
       })
     : null;
+const resendKey = notifyTo ? process.env.RESEND_API_KEY : undefined;
+const mailFrom = process.env.MAIL_FROM || `Lucid Health Website <${process.env.SMTP_USER || 'onboarding@resend.dev'}>`;
+const emailOn = Boolean(resendKey || smtp);
+
+/** Send one notification: Resend over HTTPS when configured, else SMTP. */
+async function sendMail({ subject, text, html, replyTo }) {
+  if (resendKey) {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: mailFrom, to: [notifyTo], reply_to: replyTo, subject, text, html }),
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 300)}`);
+    return;
+  }
+  await smtp.sendMail({ from: mailFrom, to: notifyTo, replyTo, subject, text, html });
+}
 
 // ---------- validation (mirrors src/components/ContactForm.tsx) ----------
 const clean = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max) : '');
@@ -83,32 +110,33 @@ async function deliver(sub) {
     await appendFile(join(dataDir, 'submissions.jsonl'), JSON.stringify(sub) + '\n');
     stored = true;
   }
-  if (mailer) {
-    const rows = [
-      ['Name', sub.name],
-      ['Email', sub.email],
-      ['Phone', sub.phone || '—'],
-      ['Practice', sub.company || '—'],
-      ['Specialty', sub.specialty || '—'],
-      ['State', sub.state || '—'],
-      ['Interested in', sub.services.join(', ')],
-      ['Page', sub.page || '—'],
-      ['Received', sub.receivedAt],
-      ['Reference', sub.id],
-    ];
-    await mailer.sendMail({
-      from: process.env.MAIL_FROM || `Lucid Health Website <${process.env.SMTP_USER}>`,
-      to: notifyTo,
-      replyTo: `${sub.name} <${sub.email}>`,
-      subject: `New audit request: ${sub.services.join(', ')} — ${sub.name}${sub.company ? `, ${sub.company}` : ''}`,
-      text: `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${sub.message}`,
-      html: `<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">${rows
-        .map(([k, v]) => `<tr><td style="color:#555"><b>${k}</b></td><td>${escape(v)}</td></tr>`)
-        .join('')}</table><p style="font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap">${escape(sub.message)}</p>`,
-    });
-    return true;
-  }
-  return stored;
+  if (!emailOn) return stored;
+  const rows = [
+    ['Name', sub.name],
+    ['Email', sub.email],
+    ['Phone', sub.phone || '—'],
+    ['Practice', sub.company || '—'],
+    ['Specialty', sub.specialty || '—'],
+    ['State', sub.state || '—'],
+    ['Interested in', sub.services.join(', ')],
+    ['Page', sub.page || '—'],
+    ['Received', sub.receivedAt],
+    ['Reference', sub.id],
+  ];
+  const sending = sendMail({
+    replyTo: `${sub.name} <${sub.email}>`,
+    subject: `New audit request: ${sub.services.join(', ')} — ${sub.name}${sub.company ? `, ${sub.company}` : ''}`,
+    text: `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${sub.message}`,
+    html: `<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">${rows
+      .map(([k, v]) => `<tr><td style="color:#555"><b>${k}</b></td><td>${escape(v)}</td></tr>`)
+      .join('')}</table><p style="font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap">${escape(sub.message)}</p>`,
+  }).then(
+    () => console.log('[contact] emailed', sub.id),
+    (err) => console.error('[contact] email failed', sub.id, err?.message || err),
+  );
+  // already safely stored: don't make the visitor wait on the mail server
+  if (!stored) await sending;
+  return true;
 }
 
 // ---------- app ----------
@@ -149,7 +177,7 @@ app.post('/api/contact', express.json({ limit: '20kb' }), express.urlencoded({ e
   }
 });
 
-app.get('/api/health', (_req, res) => res.json({ ok: true, email: Boolean(mailer), storage: Boolean(dataDir) }));
+app.get('/api/health', (_req, res) => res.json({ ok: true, email: emailOn, storage: Boolean(dataDir) }));
 app.all('/api/*splat', (_req, res) => res.status(404).json({ ok: false, error: 'Not found' }));
 
 app.use(
@@ -174,7 +202,7 @@ app.get(['/', '/*splat'], (req, res) => {
 });
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
-  app.listen(port, () => console.log(`Lucid Health listening on ${port} (email ${mailer ? 'on' : 'off'}, storage ${dataDir || 'off'})`));
+  app.listen(port, () => console.log(`Lucid Health listening on ${port} (email ${resendKey ? 'resend' : smtp ? 'smtp' : 'off'}, storage ${dataDir || 'off'})`));
 }
 
 export default app;

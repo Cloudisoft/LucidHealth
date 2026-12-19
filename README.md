@@ -61,7 +61,7 @@ Flip a flag to `true` only when it's genuinely true (security wording also needs
 
 1. writes the submission to the server log (visible in Railway),
 2. appends it to `$DATA_DIR/submissions.jsonl` (Railway volume mounted at `/data`),
-3. emails it to `NOTIFY_TO` once SMTP is configured.
+3. emails it to `NOTIFY_TO` once Resend or SMTP is configured. The email is sent in the background, so visitors never wait on the mail server.
 
 The visitor only sees "Request received" when the server accepted the request; network or server errors are shown as errors. `GET /api/health` reports whether email and storage are active.
 
@@ -71,6 +71,7 @@ Railway variables:
 - `NOTIFY_TO` — the inbox that receives enquiries
 - `SMTP_HOST`, `SMTP_PORT` (465), `SMTP_USER`, `MAIL_FROM` (optional)
 - `SMTP_PASS` — set by the owner in the Railway dashboard (never commit it)
+- `RESEND_API_KEY` — optional; sends through Resend's HTTPS API instead of SMTP. Use it on Railway's Free/Trial/Hobby plans, where outbound SMTP is blocked (SMTP works on Pro).
 - `SITE_URL` (e.g. `https://lucidhealth.com`) and `CANONICAL_HOST` (e.g. `lucidhealth.com`) once the domain is live
 
 ## Performance, accessibility and fallbacks
