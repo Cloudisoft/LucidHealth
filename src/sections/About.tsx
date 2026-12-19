@@ -4,6 +4,7 @@ import { about, verified } from '../content/site'
 import { pricingModels, onboardingTimeline } from '../content/company'
 import { Photo } from '../components/Photo'
 import { photos } from '../content/photos'
+import { Faq } from '../components/Faq'
 
 export function About() {
   const models = verified.pricingModels ? pricingModels.filter((m) => m.offered) : []
@@ -41,6 +42,7 @@ export function About() {
           </ul>
         </div>
       )}
+      <Faq />
     </Section>
   )
 }

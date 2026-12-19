@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { ogImage } from '../pages/meta'
 
 const SITE = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') || ''
 
@@ -22,6 +23,9 @@ export function useSeo({ title, description, path }: { title: string; descriptio
     setMeta('name', 'twitter:description', description)
     const url = `${SITE || location.origin}${path}`
     setMeta('property', 'og:url', url)
+    const img = `${SITE || location.origin}${ogImage(path)}`
+    setMeta('property', 'og:image', img)
+    setMeta('name', 'twitter:image', img)
     let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (!link) {
       link = document.createElement('link')

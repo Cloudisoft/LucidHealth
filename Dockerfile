@@ -17,6 +17,6 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 COPY --from=build /app/dist ./dist
 COPY server ./server
-COPY src/content/contact-services.json ./src/content/
+COPY src/content/contact-services.json src/content/seo.json ./src/content/
 EXPOSE 8080
 CMD ["node", "server/index.mjs"]

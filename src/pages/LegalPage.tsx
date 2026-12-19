@@ -2,12 +2,13 @@ import { useLayoutEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ui } from '../lib/store'
 import { useSeo } from '../lib/seo'
+import { META } from './meta'
 import { legalUpdated } from '../content/legal'
 import { company } from '../content/site'
 
 /** Shared layout for the privacy, terms and compliance pages. */
 export function LegalPage({ eyebrow, title, description, path, intro, children }: { eyebrow: string; title: string; description: string; path: string; intro: ReactNode; children: ReactNode }) {
-  useSeo({ title: `${eyebrow} | Lucid Health`, description, path })
+  useSeo({ title: META[path.slice(1)]?.title ?? `${eyebrow} | Lucid Health`, description, path })
   useLayoutEffect(() => { ui.set({ mode: { kind: 'page' } }); window.scrollTo(0, 0) }, [path])
   return (
     <main id="main" className="relative z-10 mx-auto max-w-3xl px-5 pb-24 pt-32 sm:px-10">

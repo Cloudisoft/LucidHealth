@@ -23,6 +23,55 @@ Physical therapy, chiropractic and pain management, plus multi-specialty groups 
 
 MVA and workers' compensation cases involve different carriers (auto carriers, no-fault plans, workers' comp carriers), case-based documentation, state-specific rules and longer cycles. Lucid Health gives these cases a dedicated workflow, from case setup to payment follow-up.
 
+## Contact
+
+- Email: info@lucidaccuracy.com
+- Phone: +1 307-999-9564
+- Someone from our team will contact you within 24–48 hours.
+- Lucid Health is part of LucidAccuracy (https://lucidaccuracy.com), a global workforce, technology and AI solutions company. LucidAccuracy U.S. offices: 1401 21st St, Ste R, Sacramento, CA 95811; 2389 Main St, Ste 100, Glastonbury, CT 06033; 6545 Market Ave North, Ste 100, Canton, OH 44721.
+
+## Data handling
+
+How protected health information is accessed, shared and safeguarded is agreed in writing with each practice before any work starts. The website form is for business enquiries only; do not send patient information through it. Lucid Health does not claim a "HIPAA certification" (no such official certification exists).
+
+## Frequently asked questions
+
+### What does Lucid Health do?
+
+Lucid Health provides medical billing, coding, AR recovery and revenue cycle management for independent practices, clinics and specialty groups across the United States.
+
+### Which services does Lucid Health offer?
+
+Eligibility and benefits verification, prior authorization, provider credentialing, front desk support, medical coding (CPT, ICD-10 and HCPCS), claim preparation, claim submission and tracking, payment posting (ERA / EOB), denial management and appeals, AR follow-up and recovery, patient billing, motor vehicle accident billing, workers’ compensation billing, reporting and analytics, and billing and RCM audits.
+
+### Can I outsource only part of my billing?
+
+Yes. Practices can engage Lucid Health for the full revenue cycle, or only the pieces they need. Each service can stand alone or work as part of one connected process.
+
+### Which specialties does Lucid Health support?
+
+Physical therapy, chiropractic and pain management practices, along with multi-specialty groups and more.
+
+### Does Lucid Health handle motor vehicle accident and workers’ compensation billing?
+
+Yes. These cases involve different carriers, case-based documentation, state rules and longer payment cycles, so Lucid Health gives them a dedicated workflow from case setup to payment follow-up.
+
+### What does a billing audit look at?
+
+Denial patterns and root causes, AR aging and stuck balances, coding and charge-capture gaps, eligibility and prior-authorization workflow, payment posting and underpayments, and clearly prioritized next steps.
+
+### How is patient information (PHI) handled?
+
+How protected health information is accessed, shared and safeguarded is agreed in writing with each practice before any work starts. Please don’t send patient information through the website form.
+
+### How do I contact Lucid Health?
+
+Email info@lucidaccuracy.com or call +1 307-999-9564. Someone from our team will contact you within 24–48 hours.
+
+### Who owns Lucid Health?
+
+Lucid Health is part of LucidAccuracy, a global workforce, technology and AI solutions company with U.S. offices in Sacramento, California; Glastonbury, Connecticut; and Canton, Ohio.
+
 ## Pages
 
 - [Services](/services)
@@ -31,3 +80,9 @@ MVA and workers' compensation cases involve different carriers (auto carriers, n
 - [Accident & injury billing](/accident-injury-billing)
 - [About](/about)
 - [Request a billing audit / contact](/contact)
+- [Physical therapy billing](/specialties/physical-therapy)
+- [Chiropractic billing](/specialties/chiropractic)
+- [Pain management billing](/specialties/pain-management)
+- [Privacy policy](/privacy)
+- [Terms of use](/terms)
+- [Compliance](/compliance)

@@ -22,6 +22,7 @@ import { appendFile, mkdir } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { renderPage, ROUTE_PATHS } from './seo.mjs';
 
 const root = resolve(new URL('..', import.meta.url).pathname);
 const dist = join(root, 'dist');
@@ -192,13 +193,14 @@ app.use(
 );
 
 // Single-page app: known routes get index.html with 200, anything else 404 (still rendered by the app).
-const ROUTES = new Set(['/', '/services', '/revenue-cycle', '/specialties', '/accident-injury-billing', '/about', '/contact', '/privacy', '/terms', '/compliance']);
-const SPECIALTY = /^\/specialties\/(physical-therapy|chiropractic|pain-management)$/;
-const indexHtml = () => readFileSync(join(dist, 'index.html'));
+const ROUTES = new Set(ROUTE_PATHS);
+const template = readFileSync(join(dist, 'index.html'), 'utf8');
+// absolute URLs for canonical / OG tags: the configured site, else the host that was asked for
+const siteFor = (req) => (process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
 app.get(['/', '/*splat'], (req, res) => {
   const path = req.path.length > 1 ? req.path.replace(/\/+$/, '') : req.path;
-  if (path !== req.path && (ROUTES.has(path) || SPECIALTY.test(path))) return res.redirect(301, path);
-  res.status(ROUTES.has(path) || SPECIALTY.test(path) ? 200 : 404).type('html').setHeader('Cache-Control', 'public, max-age=0, must-revalidate').send(indexHtml());
+  if (path !== req.path && ROUTES.has(path)) return res.redirect(301, path);
+  res.status(ROUTES.has(path) ? 200 : 404).type('html').setHeader('Cache-Control', 'public, max-age=0, must-revalidate').send(renderPage(template, ROUTES.has(path) ? path : '/404', siteFor(req)));
 });
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {

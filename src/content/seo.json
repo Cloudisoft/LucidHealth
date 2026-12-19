@@ -1,0 +1,120 @@
+{
+  "site": "Lucid Health",
+  "routes": {
+    "/": {
+      "title": "Lucid Health | Medical Billing, Coding & Revenue Cycle Management",
+      "description": "Lucid Health provides medical billing, coding and revenue cycle management for independent practices, clinics and specialty groups across the United States.",
+      "h1": "Get paid for the care you deliver.",
+      "crumb": "Home",
+      "og": "home",
+      "summary": "Lucid Health provides medical billing, coding and revenue cycle management for independent practices, clinics and specialty groups across the United States. We handle the billing so your team can focus on patients."
+    },
+    "/services": {
+      "title": "Medical Billing & RCM Services | Lucid Health",
+      "description": "Eligibility, prior authorization, coding, claims, payment posting, denial management, AR recovery, MVA and workers’ comp billing, reporting and audits. Full cycle or à la carte.",
+      "h1": "Medical billing and revenue cycle services",
+      "crumb": "Services",
+      "og": "services",
+      "summary": "Choose the full revenue cycle or only the pieces you need: front end and patient access, coding and claims, payments and recovery, and specialty billing and insight."
+    },
+    "/revenue-cycle": {
+      "title": "The Revenue Cycle We Manage | Lucid Health",
+      "description": "Access, coding, claims, payments, AR & denials and reporting: six connected stages of medical revenue cycle management.",
+      "h1": "Six stages. One connected process.",
+      "crumb": "Revenue cycle",
+      "og": "revenue-cycle",
+      "summary": "Access, coding, claims, payments, AR and denials, and reporting. What is learned in reporting feeds back into the front end, so the same problems don’t repeat."
+    },
+    "/specialties": {
+      "title": "Specialties We Support | Lucid Health",
+      "description": "Medical billing for physical therapy, chiropractic and pain management practices, multi-specialty groups and more.",
+      "h1": "Built around how your specialty actually bills.",
+      "crumb": "Specialties",
+      "og": "specialties",
+      "summary": "We support physical therapy, chiropractic and pain management practices, along with multi-specialty groups and more."
+    },
+    "/accident-injury-billing": {
+      "title": "MVA & Workers’ Comp Billing | Lucid Health",
+      "description": "Motor vehicle accident and workers’ compensation cases involve different carriers, documentation and timelines. Lucid Health gives these cases their own workflow.",
+      "h1": "Accident & injury billing, without the guesswork.",
+      "crumb": "Accident & injury billing",
+      "og": "accident-injury-billing",
+      "summary": "A dedicated workflow for auto and workers’ compensation billing, from case setup to payment follow-up."
+    },
+    "/about": {
+      "title": "About Lucid Health | Medical Billing for Independent Practices",
+      "description": "Lucid Health, part of LucidAccuracy, provides medical billing, coding, AR recovery and revenue cycle management for healthcare providers across the United States.",
+      "h1": "A billing partner built for independent practices.",
+      "crumb": "About",
+      "og": "about",
+      "summary": "We work with independent physicians, private practices, small and medium-sized clinics and multi-specialty groups, with particular focus on physical therapy, chiropractic and pain management."
+    },
+    "/contact": {
+      "title": "Request a Billing Audit | Lucid Health",
+      "description": "See where your revenue is getting stuck. Ask Lucid Health to review how your revenue cycle runs today. Email info@lucidaccuracy.com or call +1 307-999-9564.",
+      "h1": "See where your revenue is getting stuck.",
+      "crumb": "Contact",
+      "og": "contact",
+      "summary": "Before you commit to anything, our team can review how your revenue cycle runs today. Someone from our team will contact you within 24–48 hours."
+    },
+    "/privacy": {
+      "title": "Privacy Policy | Lucid Health",
+      "description": "How the Lucid Health website collects, uses and protects the information you send through it.",
+      "h1": "How Lucid Health handles your information",
+      "crumb": "Privacy policy",
+      "og": "home",
+      "summary": "What we collect through this website, how we use it, and your choices."
+    },
+    "/terms": {
+      "title": "Terms of Use | Lucid Health",
+      "description": "The terms that apply to your use of the Lucid Health website.",
+      "h1": "Terms for using this website",
+      "crumb": "Terms of use",
+      "og": "home",
+      "summary": "The terms that apply to your use of the Lucid Health website, operated by LucidAccuracy."
+    },
+    "/compliance": {
+      "title": "Compliance & Data Handling | Lucid Health",
+      "description": "The safeguards this website uses, and how protected health information is handled in billing work with Lucid Health.",
+      "h1": "How we handle data and compliance",
+      "crumb": "Compliance",
+      "og": "compliance",
+      "summary": "Billing work touches protected health information. How it is accessed, shared and safeguarded is agreed in writing with each practice before any work starts."
+    },
+    "/specialties/physical-therapy": {
+      "title": "Physical Therapy Billing Services | Lucid Health",
+      "description": "Billing support for physical therapy practices, from eligibility and authorizations through claims, payments and follow-up.",
+      "h1": "Physical therapy billing.",
+      "crumb": "Physical therapy",
+      "og": "specialties",
+      "summary": "Billing support for physical therapy practices, from eligibility and authorizations through claims, payments and follow-up."
+    },
+    "/specialties/chiropractic": {
+      "title": "Chiropractic Billing Services | Lucid Health",
+      "description": "Billing support for chiropractic clinics, with a dedicated workflow for auto accident and workers’ compensation cases.",
+      "h1": "Chiropractic billing.",
+      "crumb": "Chiropractic",
+      "og": "specialties",
+      "summary": "Billing support for chiropractic clinics, with a dedicated workflow for auto accident and workers’ compensation cases."
+    },
+    "/specialties/pain-management": {
+      "title": "Pain Management Billing Services | Lucid Health",
+      "description": "Billing support for pain management practices, from authorizations and coding to denials, appeals and aged AR.",
+      "h1": "Pain management billing.",
+      "crumb": "Pain management",
+      "og": "specialties",
+      "summary": "Billing support for pain management practices, from authorizations and coding to denials, appeals and aged AR."
+    }
+  },
+  "faqs": [
+    { "q": "What does Lucid Health do?", "a": "Lucid Health provides medical billing, coding, AR recovery and revenue cycle management for independent practices, clinics and specialty groups across the United States." },
+    { "q": "Which services does Lucid Health offer?", "a": "Eligibility and benefits verification, prior authorization, provider credentialing, front desk support, medical coding (CPT, ICD-10 and HCPCS), claim preparation, claim submission and tracking, payment posting (ERA / EOB), denial management and appeals, AR follow-up and recovery, patient billing, motor vehicle accident billing, workers’ compensation billing, reporting and analytics, and billing and RCM audits." },
+    { "q": "Can I outsource only part of my billing?", "a": "Yes. Practices can engage Lucid Health for the full revenue cycle, or only the pieces they need. Each service can stand alone or work as part of one connected process." },
+    { "q": "Which specialties does Lucid Health support?", "a": "Physical therapy, chiropractic and pain management practices, along with multi-specialty groups and more." },
+    { "q": "Does Lucid Health handle motor vehicle accident and workers’ compensation billing?", "a": "Yes. These cases involve different carriers, case-based documentation, state rules and longer payment cycles, so Lucid Health gives them a dedicated workflow from case setup to payment follow-up." },
+    { "q": "What does a billing audit look at?", "a": "Denial patterns and root causes, AR aging and stuck balances, coding and charge-capture gaps, eligibility and prior-authorization workflow, payment posting and underpayments, and clearly prioritized next steps." },
+    { "q": "How is patient information (PHI) handled?", "a": "How protected health information is accessed, shared and safeguarded is agreed in writing with each practice before any work starts. Please don’t send patient information through the website form." },
+    { "q": "How do I contact Lucid Health?", "a": "Email info@lucidaccuracy.com or call +1 307-999-9564. Someone from our team will contact you within 24–48 hours." },
+    { "q": "Who owns Lucid Health?", "a": "Lucid Health is part of LucidAccuracy, a global workforce, technology and AI solutions company with U.S. offices in Sacramento, California; Glastonbury, Connecticut; and Canton, Ohio." }
+  ]
+}
