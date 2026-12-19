@@ -1,0 +1,33 @@
+# Lucid Health
+
+> Lucid Health provides medical billing, coding and revenue cycle management for independent practices, clinics and specialty groups across the United States. We handle the billing so your team can focus on patients.
+
+Lucid Health covers medical billing and revenue cycle management only (no dental). Practices can engage the full revenue cycle or only selected services.
+
+## Services
+
+- Front end & patient access: eligibility and benefits verification, prior authorization, provider credentialing, front desk support.
+- Coding & claims: medical coding (CPT, ICD-10, HCPCS), claim preparation, submission and tracking.
+- Payments & recovery: payment posting (ERA / EOB), denial management and appeals, AR follow-up and recovery including aged AR, patient billing.
+- Specialty billing & insight: motor vehicle accident (MVA) billing, workers' compensation billing, reporting and analytics (KPI reports on collections, AR and denials), billing and RCM audits.
+
+## Revenue cycle
+
+Access → Coding → Claims → Payments → AR & Denials → Reporting. What is learned in reporting feeds back into the front end.
+
+## Specialties
+
+Physical therapy, chiropractic and pain management, plus multi-specialty groups and more.
+
+## Accident & injury billing
+
+MVA and workers' compensation cases involve different carriers (auto carriers, no-fault plans, workers' comp carriers), case-based documentation, state-specific rules and longer cycles. Lucid Health gives these cases a dedicated workflow, from case setup to payment follow-up.
+
+## Pages
+
+- [Services](/services)
+- [Revenue cycle](/revenue-cycle)
+- [Specialties](/specialties)
+- [Accident & injury billing](/accident-injury-billing)
+- [About](/about)
+- [Request a billing audit / contact](/contact)
